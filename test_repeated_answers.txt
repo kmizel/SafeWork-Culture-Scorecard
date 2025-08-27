@@ -1,0 +1,28 @@
+ACME MANUFACTURING COMPANY
+TEST DOCUMENT WITH REPEATED ANSWERS
+
+This document contains some repeated answers to test the system's handling of legitimate repetitions.
+
+SAFETY MANAGEMENT SECTION:
+- We have a designated full-time safety director
+- We have a safety committee established
+- The safety committee meets monthly
+- The safety committee presents findings to the management team quarterly
+
+SAFETY PROGRAMS SECTION:
+- We have a safety training program for employees
+- We have a safety training program for supervisors
+- We have a safety training program for contractors
+- All safety training programs are mandatory
+
+WORKPLACE CONDITIONS:
+- Equipment condition is excellent
+- Housekeeping is excellent
+- Safety standards are excellent
+
+DRIVING SAFETY:
+- MVRs run annually for all drivers
+- MVRs run annually for all supervisors
+- MVRs run annually for all contractors
+
+This document intentionally repeats "excellent" and "MVRs run annually" to test repetition handling.

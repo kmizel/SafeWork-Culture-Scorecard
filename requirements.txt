@@ -1,0 +1,37 @@
+# Core document processing libraries
+PyPDF2==3.0.1
+python-docx==0.8.11
+Pillow==10.0.1
+pytesseract==0.3.10
+pandas==2.0.3
+openpyxl==3.1.2
+
+# AI/ML libraries for advanced text analysis
+spacy==3.6.1
+transformers==4.33.2
+torch==2.0.1
+numpy==1.24.3
+
+# Additional processing libraries
+python-multipart==0.0.6
+requests==2.31.0
+beautifulsoup4==4.12.2
+lxml==4.9.3
+flask-cors==4.0.0
+
+# Data handling and utilities
+python-dateutil==2.8.2
+pytz==2023.3
+tqdm==4.66.1
+
+# Optional: For enhanced OCR capabilities
+opencv-python==4.8.1.78
+
+# Optional: For web scraping capabilities
+selenium==4.15.2
+webdriver-manager==4.0.1
+
+# Development and testing
+pytest==7.4.2
+black==23.9.1
+flake8==6.1.0

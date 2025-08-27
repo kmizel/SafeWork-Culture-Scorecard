@@ -1,0 +1,35 @@
+{
+  "company_info": {
+    "name": "Gambino's Waste Management",
+    "extraction_date": "2025-08-27T01:00:08.102192",
+    "source_document": "Insurance Supplemental Form"
+  },
+  "safety_assessment": {
+    "safety_management": {
+      "safety_director": "Yes",
+      "safety_committee_established": "Yes",
+      "written_safety_manual": "Yes"
+    },
+    "safety_programs": {
+      "safety_training_frequency": "Yes"
+    },
+    "workplace_safety": {},
+    "driving_safety": {},
+    "incident_management": {
+      "safety_incident_communication": "Yes",
+      "safety_incident_training": "Yes",
+      "safety_incident_prevention": "Yes",
+      "safety_incident_investigation": "Yes"
+    },
+    "hazards": {
+      "falls_from_elevation": "Yes"
+    }
+  },
+  "company_details": {
+    "effective_date": "08/23/25",
+    "website": "fugetaboutit.org",
+    "years_in_business": "2",
+    "description": "Waste Disposal"
+  }
+}
+

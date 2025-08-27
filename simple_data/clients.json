@@ -1,0 +1,17 @@
+{
+  "Mary Jones Manufacturing Company\nCompany Name": {
+    "name": "Mary Jones Manufacturing Company\nCompany Name",
+    "company": "Mary Jones Manufacturing Corporation\n\nSAFETY MANAGEMENT ASSESSMENT\n\nOur company has implemented a comprehensive safety program that includes",
+    "created_date": "2025-08-26T22:07:09.984645",
+    "documents": [
+      {
+        "filename": "test_document.txt",
+        "upload_date": "2025-08-26T22:07:09.984645",
+        "file_size": 1751,
+        "content_preview": "ACORD 125 - SUPPLEMENTAL FORM\n\nInsured's Name: Mary Jones Manufacturing Company\nCompany Name: Mary Jones Manufacturing Corporation\n\nSAFETY MANAGEMENT ASSESSMENT\n\nOur company has implemented a comprehe..."
+      }
+    ],
+    "safety_score": 100,
+    "risk_level": "Low"
+  }
+}

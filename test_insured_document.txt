@@ -1,0 +1,25 @@
+INSURANCE DOCUMENT
+==================
+
+Insured: ABC Manufacturing Company
+Policy Number: POL-2024-001
+Effective Date: January 1, 2024
+
+SAFETY MANAGEMENT:
+- Do you have a designated full-time safety director? Yes - Full-time safety director appointed: Sarah Johnson has been appointed as our Director of Safety and oversees all safety operations.
+- Do you have a safety committee established? Yes - Safety committee established: The ABC Safety Committee meets monthly to review safety performance and make recommendations.
+- Does the safety committee present findings to the management team? Yes - The safety committee presents their findings to the management team quarterly, including recommendations for safety improvements.
+
+SAFETY PROGRAMS:
+- Do you have a safety training program for employees? Yes - Safety training program in place for employees: All new hires receive safety orientation, and annual refresher training is provided.
+- Do you have a safety incentive program? Yes - Safety incentive program implemented: Employees receive quarterly bonuses for maintaining zero accidents and completing safety training.
+- Do you have a slip and fall prevention program? Yes - Slip & fall prevention program established: Regular inspections of walking surfaces, proper footwear requirements, and immediate cleanup of spills.
+
+WORKPLACE CONDITIONS:
+- Are equipment safeguards utilized? Yes - Equipment safeguards utilized: All machinery is equipped with proper guards and safety devices as required by OSHA standards.
+- Does maintenance handle custodial work? No - Maintenance does not handle custodial work at this facility.
+- Do employees maintain exterior areas? N/A - Not applicable for our indoor facility.
+
+DRIVING SAFETY:
+- Do you have a driver safety program? Yes - Driver safety program implemented: All drivers receive defensive driving training and regular safety updates.
+- Do vehicles undergo inspection and maintenance programs? Yes - Vehicle inspection/maintenance program: All company vehicles undergo monthly inspections and scheduled maintenance.

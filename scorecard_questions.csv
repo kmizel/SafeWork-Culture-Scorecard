@@ -1,0 +1,45 @@
+ID,Category,Question,Points,Impact,Parent Question ID
+1,Safety Management Oversight,"Designated full time safety director?",30,high,
+2,Safety Management Oversight,"Do you have a designated safety committee?",25,high,
+3,Safety Management Oversight,"If Yes, how frequently does the committee meet? Daily? Weekly? Monthly? Annually?",20,medium,2
+4,Safety Management Oversight,"Does the safety committee present their findings to a management team?",25,high,
+5,Safety Management Oversight,"What is reviewed by the safety committee during their meetings?",20,medium,
+6,Safety Programs Controls,"Safety incentive program?",25,medium,
+7,Safety Programs Controls,"Slip & Fall prevention program?",25,medium,
+8,Safety Programs Controls,"Proper lifting program?",25,medium,
+9,Personal Protective Equipment PPE,"Personal protective safety equipment provided?",25,high,
+10,Equipment Safety,"Equipment safeguards utilized?",30,high,
+11,Equipment Safety,"Equipment inspection/maintenance program?",25,high,
+12,Equipment Safety,"If yes, describe equipment inspection/maintenance program:",20,medium,11
+13,Hazard Communication HazCom/GHS,"Hazardous materials communication program?",25,medium,
+14,Incident Investigation Trend Analysis,"Accident investigation program?",30,high,
+15,Safety Management Oversight,"Are supervisors held accountable for injuries?",25,high,
+16,Safety Training Orientation,"Safety meetings held for all employees?",25,medium,
+17,Safety Training Orientation,"Safety training program in place for employees?",30,high,
+18,Risk Management Top Loss Drivers,"Which of the following best represent your organization's top loss driver? (Check all that apply)",20,medium,
+19,Risk Management Top Loss Drivers,"Exterior slips, trips or falls",15,medium,18
+20,Risk Management Top Loss Drivers,"Interior slips, trips or falls",15,medium,18
+21,Risk Management Top Loss Drivers,"Falls from elevation",15,medium,18
+22,Risk Management Top Loss Drivers,"Combative clients",15,medium,18
+23,Risk Management Top Loss Drivers,"Motor vehicle accidents",15,medium,18
+24,Risk Management Top Loss Drivers,"Ergonomic/repetitive motion",15,medium,18
+25,Risk Management Top Loss Drivers,"Lifting/manual handling",15,medium,18
+26,Risk Management Top Loss Drivers,"Struck by/against objects",15,medium,18
+27,Injury Return to Work Policies,"Does your company have a return to work program?",25,high,
+28,Injury Return to Work Policies,"With full pay?",20,medium,27
+29,Injury Return to Work Policies,"Written or Informal return to work program?",15,medium,27
+30,Injury Return to Work Policies,"Is modified duty offered to injured employees?",20,medium,
+31,Injury Return to Work Policies,"Is the insured willing to implement safety recommendations made by the carrier?",15,low,
+32,Injury Return to Work Policies,"Is the insured willing to implement loss control recommendations made by the carrier?",15,low,
+33,Driving Vehicle Safety,"Is there a driver safety program?",25,high,
+34,Driving Vehicle Safety,"Are MVR's ran?",20,medium,
+35,Driving Vehicle Safety,"How often are MVR's ran?",15,medium,34
+36,Driving Vehicle Safety,"Describe MVR acceptability criteria and procedures for dealing with unacceptable drivers and violations:",20,medium,
+37,Driving Vehicle Safety,"What is the driving distance? <50 miles? 51-100 miles? >100 miles?",15,medium,
+38,Driving Vehicle Safety,"Frequency of driving? Daily? Weekly? Other?",15,medium,
+39,Driving Vehicle Safety,"Number of company vehicles?",10,low,
+40,Driving Vehicle Safety,"Number of employees authorized to operate company vehicles?",10,low,
+41,Driving Vehicle Safety,"What is the purpose of the driving exposure?",15,medium,
+42,Driving Vehicle Safety,"Do more than 3 employees travel together in any one vehicle?",15,medium,
+43,Driving Vehicle Safety,"Do employees take company vehicles home?",15,medium,
+44,Driving Vehicle Safety,"Vehicle inspection/maintenance program?",25,high,

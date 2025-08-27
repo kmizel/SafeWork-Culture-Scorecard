@@ -1,0 +1,69 @@
+{
+  "document_id": "doc_20250826_214745",
+  "filename": "safety_first_training.txt",
+  "document_type": "Safety Document",
+  "upload_date": "2025-08-26T21:47:45.577033",
+  "company_name": "Safety First Industries\n    Insured's Name",
+  "client_name": null,
+  "confidence_score": 0.3,
+  "categories_found": 0,
+  "total_categories": 2,
+  "file_path": "demo_client_data\\safety_first_industries_insureds_name\\documents\\20250826_214745_safety_first_training.txt",
+  "analysis_results": {
+    "filename": "safety_first_training.txt",
+    "document_type": "Safety Document",
+    "company_name": "Safety First Industries\n    Insured's Name",
+    "client_name": null,
+    "confidence_score": 0.3,
+    "categories_found": 0,
+    "total_categories": 2,
+    "raw_text": "\n    SAFETY TRAINING DOCUMENTATION\n    Company Name: Safety First Industries\n    Insured's Name: Safety First Industries Inc\n    \n    TRAINING PROGRAMS:\n    - New hires receive job-specific safety orientation\n    - Periodic safety meetings with hands-on demonstrations\n    - Training matrix showing requirements by role\n    - Training sessions evaluated for effectiveness\n    - Supervisors attend same safety training as employees\n    \n    EMERGENCY PREPAREDNESS:\n    - Emergency action plan in place\n    - Fire drills conducted quarterly\n    - First aid responders available\n    - Weather emergency procedures established\n    ",
+    "extracted_data": {
+      "company_name": "Safety First Industries\n    Insured's Name",
+      "client_name": null,
+      "document_type": "Safety Document",
+      "confidence_score": 0.3,
+      "extraction_date": "2025-08-26T21:47:45.570029",
+      "categories": {
+        "hazard_identification": {
+          "title": "Hazard Identification, Reporting & Correction",
+          "found": false,
+          "confidence": 0.0,
+          "questions": {
+            "1": {
+              "id": 1,
+              "text": "Does a system for hazard reporting exist, and is it actively used by employees?",
+              "found": false,
+              "confidence": 0.0,
+              "points": 25,
+              "impact": "high"
+            },
+            "2": {
+              "id": 2,
+              "text": "Are corrective actions documented and completed for reported hazards?",
+              "found": false,
+              "confidence": 0.0,
+              "points": 30,
+              "impact": "high"
+            }
+          }
+        },
+        "incident_investigation": {
+          "title": "Incident Investigation & Trend Analysis",
+          "found": false,
+          "confidence": 0.0,
+          "questions": {
+            "3": {
+              "id": 3,
+              "text": "Is there a written incident investigation program covering near misses?",
+              "found": false,
+              "confidence": 0.0,
+              "points": 30,
+              "impact": "high"
+            }
+          }
+        }
+      }
+    }
+  }
+}

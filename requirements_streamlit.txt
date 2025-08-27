@@ -1,0 +1,31 @@
+# Streamlit and core dependencies
+streamlit>=1.28.0
+pandas>=2.0.0
+plotly>=5.15.0
+
+# Data processing
+numpy>=1.24.0
+python-dateutil>=2.8.0
+
+# File processing (for document uploads)
+PyPDF2>=3.0.0
+python-docx>=0.8.11
+Pillow>=10.0.0
+
+# Optional: Enhanced document processing
+pytesseract>=0.3.10
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+
+# Optional: Authentication
+streamlit-authenticator>=0.2.0
+
+# Optional: Database support
+sqlite3  # Built into Python
+sqlalchemy>=2.0.0
+
+# Development and testing
+pytest>=7.4.0
+black>=23.0.0
+
+

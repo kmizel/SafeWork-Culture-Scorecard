@@ -1,0 +1,17 @@
+
+    ACORD FORM 125 - ADDITIONAL INFORMATION
+    Insured's Name: Acme Manufacturing Corp
+    
+    EMERGENCY PREPAREDNESS:
+    - Written emergency action plan updated within last 2 years
+    - Annual fire/emergency drills conducted with documentation
+    - First aid responders trained and available on every shift
+    - AED installed, maintained, and responders trained
+    - Employees trained for severe weather emergencies
+    
+    HAZARD COMMUNICATION:
+    - Up-to-date chemical inventory and SDS access
+    - Employees trained on GHS label elements
+    - All chemical containers properly labeled
+    - Contractors trained in HazCom before starting work
+    

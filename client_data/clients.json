@@ -1,0 +1,218 @@
+{
+  "john_smith_construction_company_name": {
+    "client_id": "john_smith_construction_company_name",
+    "insured_name": "John Smith Construction Company Name",
+    "company_name": "Smith Construction Services LLC",
+    "created_date": "2025-08-26T21:57:21.673668",
+    "last_updated": "2025-08-26T21:57:21.678017",
+    "document_count": 1,
+    "scorecard_count": 1,
+    "total_score": 0,
+    "risk_level": "N/A",
+    "documents": [
+      {
+        "document_id": "doc_20250826_215721",
+        "filename": "temp_tmplw5z8gwv.txt",
+        "document_type": "Safety Document",
+        "upload_date": "2025-08-26T21:57:21.675667",
+        "company_name": "Smith Construction Services LLC",
+        "client_name": "John Smith Construction Company Name",
+        "confidence_score": 0.6,
+        "categories_found": 0,
+        "total_categories": 0,
+        "file_path": "client_data\\john_smith_construction_company_name\\documents\\20250826_215721_temp_tmplw5z8gwv.txt",
+        "analysis_results": {
+          "filename": "temp_tmplw5z8gwv.txt",
+          "document_type": "Safety Document",
+          "company_name": "Smith Construction Services LLC",
+          "client_name": "John Smith Construction Company Name",
+          "confidence_score": 0.6,
+          "categories_found": 0,
+          "total_categories": 0,
+          "raw_text": "SAFETY ASSESSMENT DOCUMENT\n\nClient Name: John Smith Construction\nCompany Name: Smith Construction Services LLC\n\nSAFETY PROTOCOLS:\n\n- Daily safety toolbox talks are conducted\n- All workers wear required PPE including hard hats, safety glasses, and steel-toed boots\n- Fall protection is used for work at heights above 6 feet\n- Lockout/tagout procedures are followed for equipment maintenance\n- Regular safety inspections are performed by supervisors\n\nCOMPLIANCE STATUS: COMPLIANT",
+          "extracted_data": {
+            "company_name": "Smith Construction Services LLC",
+            "client_name": "John Smith Construction Company Name",
+            "document_type": "Safety Document",
+            "confidence_score": 0.6,
+            "extraction_date": "2025-08-26T21:57:21.671670",
+            "categories": {}
+          }
+        }
+      }
+    ],
+    "scorecards": [
+      {
+        "scorecard_id": "scorecard_20250826_215721",
+        "created_date": "2025-08-26T21:57:21.678017",
+        "assessor": "Document Processing Tool",
+        "overall_score": 0,
+        "completion_percentage": 0,
+        "risk_level": "N/A",
+        "categories_completed": 0,
+        "questions_answered": 0,
+        "scorecard_data": {
+          "metadata": {
+            "created_date": "2025-08-26T21:57:21.678017",
+            "version": "1.0",
+            "total_categories": 0,
+            "total_questions": 0,
+            "max_possible_score": 0
+          },
+          "company_info": {
+            "name": "Smith Construction Services LLC",
+            "client_name": "John Smith Construction Company Name",
+            "assessment_date": "2025-08-26",
+            "assessor": "Document Processing Tool"
+          },
+          "categories": {},
+          "summary": {
+            "total_score": 0,
+            "completion_percentage": 0,
+            "risk_level": "N/A",
+            "recommendations": []
+          }
+        }
+      }
+    ]
+  },
+  "mary_jones_manufacturing_corporation": {
+    "client_id": "mary_jones_manufacturing_corporation",
+    "insured_name": "Mary Jones Manufacturing Company",
+    "company_name": "Mary Jones Manufacturing Corporation",
+    "created_date": "2025-08-26T22:01:23.730157",
+    "last_updated": "2025-08-26T22:01:48.186713",
+    "document_count": 2,
+    "scorecard_count": 2,
+    "total_score": 0,
+    "risk_level": "N/A",
+    "documents": [
+      {
+        "document_id": "doc_20250826_220123",
+        "filename": "temp_test_document.txt",
+        "document_type": "Safety Document",
+        "upload_date": "2025-08-26T22:01:23.732530",
+        "company_name": "Mary Jones Manufacturing Corporation",
+        "client_name": "Mary Jones Manufacturing Company",
+        "confidence_score": 0.7,
+        "categories_found": 0,
+        "total_categories": 0,
+        "file_path": "client_data\\mary_jones_manufacturing_corporation\\documents\\20250826_220123_temp_test_document.txt",
+        "analysis_results": {
+          "filename": "temp_test_document.txt",
+          "document_type": "Safety Document",
+          "company_name": "Mary Jones Manufacturing Corporation",
+          "client_name": "Mary Jones Manufacturing Company",
+          "confidence_score": 0.7,
+          "categories_found": 0,
+          "total_categories": 0,
+          "raw_text": "ACORD 125 - SUPPLEMENTAL FORM\n\nInsured's Name: Mary Jones Manufacturing Company\nCompany Name: Mary Jones Manufacturing Corporation\n\nSAFETY MANAGEMENT ASSESSMENT\n\nOur company has implemented a comprehensive safety program that includes:\n\n1. Hazard Identification and Reporting System\n- A formal hazard reporting system exists and is actively used by employees\n- All employees are trained on how to identify and report hazards\n- Supervisors respond to reported hazards within 24 hours\n- Corrective actions are documented and completed for all reported hazards\n- Management fully supports employees who report unsafe acts or conditions\n\nRISK ASSESSMENT: LOW\nOVERALL SAFETY SCORE: 85%",
+          "extracted_data": {
+            "company_name": "Mary Jones Manufacturing Corporation",
+            "client_name": "Mary Jones Manufacturing Company",
+            "document_type": "Safety Document",
+            "confidence_score": 0.7,
+            "extraction_date": "2025-08-26T22:01:23.729157",
+            "categories": {}
+          }
+        }
+      },
+      {
+        "document_id": "doc_20250826_220148",
+        "filename": "temp_test_document.txt",
+        "document_type": "Safety Document",
+        "upload_date": "2025-08-26T22:01:48.181713",
+        "company_name": "Mary Jones Manufacturing Corporation",
+        "client_name": "Mary Jones Manufacturing Company",
+        "confidence_score": 0.7,
+        "categories_found": 0,
+        "total_categories": 0,
+        "file_path": "client_data\\mary_jones_manufacturing_corporation\\documents\\20250826_220148_temp_test_document.txt",
+        "analysis_results": {
+          "filename": "temp_test_document.txt",
+          "document_type": "Safety Document",
+          "company_name": "Mary Jones Manufacturing Corporation",
+          "client_name": "Mary Jones Manufacturing Company",
+          "confidence_score": 0.7,
+          "categories_found": 0,
+          "total_categories": 0,
+          "raw_text": "ACORD 125 - SUPPLEMENTAL FORM\n\nInsured's Name: Mary Jones Manufacturing Company\nCompany Name: Mary Jones Manufacturing Corporation\n\nSAFETY MANAGEMENT ASSESSMENT\n\nOur company has implemented a comprehensive safety program that includes:\n\n1. Hazard Identification and Reporting System\n- A formal hazard reporting system exists and is actively used by employees\n- All employees are trained on how to identify and report hazards\n- Supervisors respond to reported hazards within 24 hours\n- Corrective actions are documented and completed for all reported hazards\n- Management fully supports employees who report unsafe acts or conditions\n\nRISK ASSESSMENT: LOW\nOVERALL SAFETY SCORE: 85%",
+          "extracted_data": {
+            "company_name": "Mary Jones Manufacturing Corporation",
+            "client_name": "Mary Jones Manufacturing Company",
+            "document_type": "Safety Document",
+            "confidence_score": 0.7,
+            "extraction_date": "2025-08-26T22:01:48.179714",
+            "categories": {}
+          }
+        }
+      }
+    ],
+    "scorecards": [
+      {
+        "scorecard_id": "scorecard_20250826_220123",
+        "created_date": "2025-08-26T22:01:23.736049",
+        "assessor": "Document Processing Tool",
+        "overall_score": 0,
+        "completion_percentage": 0,
+        "risk_level": "N/A",
+        "categories_completed": 0,
+        "questions_answered": 0,
+        "scorecard_data": {
+          "metadata": {
+            "created_date": "2025-08-26T22:01:23.736049",
+            "version": "1.0",
+            "total_categories": 0,
+            "total_questions": 0,
+            "max_possible_score": 0
+          },
+          "company_info": {
+            "name": "Mary Jones Manufacturing Corporation",
+            "client_name": "Mary Jones Manufacturing Company",
+            "assessment_date": "2025-08-26",
+            "assessor": "Document Processing Tool"
+          },
+          "categories": {},
+          "summary": {
+            "total_score": 0,
+            "completion_percentage": 0,
+            "risk_level": "N/A",
+            "recommendations": []
+          }
+        }
+      },
+      {
+        "scorecard_id": "scorecard_20250826_220148",
+        "created_date": "2025-08-26T22:01:48.185714",
+        "assessor": "Document Processing Tool",
+        "overall_score": 0,
+        "completion_percentage": 0,
+        "risk_level": "N/A",
+        "categories_completed": 0,
+        "questions_answered": 0,
+        "scorecard_data": {
+          "metadata": {
+            "created_date": "2025-08-26T22:01:48.185714",
+            "version": "1.0",
+            "total_categories": 0,
+            "total_questions": 0,
+            "max_possible_score": 0
+          },
+          "company_info": {
+            "name": "Mary Jones Manufacturing Corporation",
+            "client_name": "Mary Jones Manufacturing Company",
+            "assessment_date": "2025-08-26",
+            "assessor": "Document Processing Tool"
+          },
+          "categories": {},
+          "summary": {
+            "total_score": 0,
+            "completion_percentage": 0,
+            "risk_level": "N/A",
+            "recommendations": []
+          }
+        }
+      }
+    ]
+  }
+}

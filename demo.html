@@ -1,0 +1,2537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The SafeWork Culture Score - Safety Management Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+    <script src="https://unpkg.com/recharts@2.7.2/umd/Recharts.js"></script>
+    <style>
+        .card { @apply bg-white rounded-xl shadow-sm border border-gray-200 p-6; }
+        .btn-primary { @apply text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200; background-color: #00C57B; }
+        .btn-primary:hover { background-color: #00A066; }
+        .btn-file { @apply bg-gray-600 hover:bg-gray-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200; }
+        .score-excellent { @apply text-green-600 bg-green-50 border-green-200; }
+        .score-good { color: #00C57B; background-color: #E6F7F0; border-color: #B3E6D1; }
+        .score-warning { @apply text-yellow-600 bg-yellow-50 border-yellow-200; }
+        .score-danger { @apply text-red-600 bg-red-50 border-red-200; }
+        
+        /* Collapsible Categories */
+        .category-content {
+            transition: all 0.3s ease-in-out;
+            overflow: hidden;
+        }
+        
+        .category-header {
+            user-select: none;
+        }
+
+        /* Floating Save Button */
+        .floating-save-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease-in-out;
+        }
+        
+        .floating-save-btn.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .floating-save-btn button {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 24px;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+        
+        .floating-save-btn button:hover {
+            background: linear-gradient(135deg, #059669, #047857);
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        .floating-save-btn button:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Floating Save Button -->
+    <div id="floating-save-btn" class="floating-save-btn">
+        <button onclick="saveAllChanges()">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path>
+            </svg>
+            Save Changes
+        </button>
+    </div>
+    
+    <div id="app">
+        <!-- Login Screen -->
+        <div id="login-screen" class="min-h-screen flex items-center justify-center p-4" style="background: linear-gradient(135deg, #E6F7F0 0%, #B3E6D1 100%);">
+            <div class="max-w-md w-full space-y-8">
+                <div class="text-center">
+                    <div class="mx-auto h-16 w-16 rounded-full flex items-center justify-center" style="background-color: #01232C;">
+                        <svg class="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="mt-6 text-3xl font-bold text-gray-900">The SafeWork Culture Score</h2>
+                    <p class="mt-2 text-sm text-gray-600">Safety Management Dashboard</p>
+                </div>
+
+                <div class="card">
+                    <form id="login-form" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Email address</label>
+                            <input type="email" id="email" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none" style="focus:ring-color: #00C57B; focus:border-color: #00C57B;" placeholder="Enter your email">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Password</label>
+                            <input type="password" id="password" required class="block w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none" style="focus:ring-color: #00C57B; focus:border-color: #00C57B;" placeholder="Enter your password">
+                        </div>
+
+                        <button type="submit" class="w-full btn-primary">Sign in</button>
+                    </form>
+
+                    <div class="mt-6">
+                        <div class="relative">
+                            <div class="absolute inset-0 flex items-center">
+                                <div class="w-full border-t border-gray-300"></div>
+                            </div>
+                            <div class="relative flex justify-center text-sm">
+                                 <span class="px-2 bg-white text-gray-500">Sign in to access your safety dashboard</span>
+                             </div>
+                         </div>
+                     </div>
+                </div>
+                            </div>
+                        </div>
+                        
+                 <!-- Login Choice Page -->
+         <div id="login-choice-page" class="hidden min-h-screen bg-gray-50">
+             <header class="bg-white shadow-sm border-b border-gray-200">
+                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                     <div class="flex justify-between items-center py-4">
+                         <div class="flex items-center space-x-4">
+                             <div class="h-10 w-10 rounded-lg flex items-center justify-center" style="background-color: #01232C;">
+                                 <svg class="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                 </svg>
+                            </div>
+                             <div>
+                                 <h1 class="text-xl font-semibold text-gray-900">The SafeWork Culture Score</h1>
+                                 <p class="text-sm text-gray-600">Safety Management Dashboard</p>
+                            </div>
+                        </div>
+                         
+                         <div class="flex items-center space-x-4">
+                             <div class="text-right">
+                                 <p class="text-sm font-medium text-gray-900" id="choice-client-name">John Smith</p>
+                                 <p class="text-xs text-gray-600" id="choice-client-company">Acme Corporation</p>
+                    </div>
+                             <button onclick="logout()" class="p-2 text-gray-400 hover:text-gray-600 transition-colors">
+                                 <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                                 </svg>
+                             </button>
+                         </div>
+                     </div>
+                 </div>
+             </header>
+
+             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                 <div class="text-center mb-12">
+                     <div class="mx-auto h-24 w-24 bg-green-100 rounded-full flex items-center justify-center mb-6">
+                         <svg class="h-12 w-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                         </svg>
+                     </div>
+                     <h2 class="text-3xl font-bold text-gray-900 mb-4">Welcome Back!</h2>
+                     <p class="text-lg text-gray-600 mb-2">You have existing data in your SafeWork Culture Score</p>
+                     <p class="text-sm text-gray-500">Choose how you'd like to proceed</p>
+                 </div>
+
+                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                     <!-- Continue to Dashboard Option -->
+                     <div class="card hover:shadow-lg transition-shadow duration-200 cursor-pointer" onclick="continueToDashboard()">
+                         <div class="text-center">
+                             <div class="mx-auto h-16 w-16 rounded-full flex items-center justify-center mb-4" style="background-color: #E6F7F0;">
+                                 <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: #00C57B;">
+                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                 </svg>
+                             </div>
+                             <h3 class="text-xl font-semibold text-gray-900 mb-2">Continue to Dashboard</h3>
+                             <p class="text-gray-600 mb-4">View your current safety culture score and continue working on your assessment</p>
+                             <div class="bg-gray-50 rounded-lg p-4 mb-4">
+                                 <p class="text-sm text-gray-600 mb-1">Current Progress:</p>
+                                 <p class="text-lg font-semibold text-gray-900" id="choice-progress-stats">0/44 questions completed (0%)</p>
+                             </div>
+                             <button class="w-full text-white font-medium py-3 px-6 rounded-lg transition-colors duration-200" style="background-color: #00C57B;" onmouseover="this.style.backgroundColor='#00A066'" onmouseout="this.style.backgroundColor='#00C57B'">
+                                 Go to Dashboard
+                             </button>
+                         </div>
+                     </div>
+
+                     <!-- Upload More Documents Option -->
+                     <div class="card hover:shadow-lg transition-shadow duration-200 cursor-pointer" onclick="uploadMoreDocuments()">
+                         <div class="text-center">
+                             <div class="mx-auto h-16 w-16 bg-green-100 rounded-full flex items-center justify-center mb-4">
+                                 <svg class="h-8 w-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                                 </svg>
+                             </div>
+                             <h3 class="text-xl font-semibold text-gray-900 mb-2">Upload More Documents</h3>
+                             <p class="text-gray-600 mb-4">Add additional safety documents to enhance your culture score with more data</p>
+                             <div class="bg-gray-50 rounded-lg p-4 mb-4">
+                                 <p class="text-sm text-gray-600 mb-1">Benefits:</p>
+                                 <ul class="text-sm text-gray-600 text-left space-y-1">
+                                     <li>• Extract more safety information</li>
+                                     <li>• Improve culture score accuracy</li>
+                                     <li>• Complete more questions</li>
+                                 </ul>
+                             </div>
+                             <button class="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-3 px-6 rounded-lg transition-colors duration-200">
+                                 Upload Documents
+                             </button>
+                         </div>
+                     </div>
+                 </div>
+             </div>
+         </div>
+
+                 <!-- Document Upload Page -->
+         <div id="document-upload-page" class="hidden min-h-screen bg-gray-50">
+             <header class="bg-white shadow-sm border-b border-gray-200">
+                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                     <div class="flex justify-between items-center py-4">
+                         <div class="flex items-center space-x-4">
+                             <div class="h-10 w-10 rounded-lg flex items-center justify-center" style="background-color: #01232C;">
+                                 <svg class="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                 </svg>
+                            </div>
+                             <div>
+                                 <h1 class="text-xl font-semibold text-gray-900">The SafeWork Culture Score</h1>
+                                 <p class="text-sm text-gray-600">Safety Management Dashboard</p>
+                            </div>
+                        </div>
+                         
+                         <div class="flex items-center space-x-4">
+                             <div class="text-right">
+                                 <p class="text-sm font-medium text-gray-900" id="upload-client-name">John Smith</p>
+                                 <p class="text-xs text-gray-600" id="upload-client-company">Acme Corporation</p>
+                    </div>
+                             <button onclick="logout()" class="p-2 text-gray-400 hover:text-gray-600 transition-colors">
+                                 <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                                 </svg>
+                             </button>
+                         </div>
+                     </div>
+                 </div>
+             </header>
+
+             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                 <div class="text-center mb-12">
+                     <div class="mx-auto h-24 w-24 rounded-full flex items-center justify-center mb-6" style="background-color: #E6F7F0;">
+                         <svg class="h-12 w-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: #00C57B;">
+                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                         </svg>
+                     </div>
+                     <h2 class="text-3xl font-bold text-gray-900 mb-4">Welcome to The SafeWork Culture Score!</h2>
+                     <p class="text-lg text-gray-600 mb-2">Let's get started by uploading your safety documents</p>
+                     <p class="text-sm text-gray-500">We'll automatically analyze your documents and populate your safety culture score</p>
+                 </div>
+
+                 <!-- Continue Existing Data Section -->
+                 <div id="continue-existing-data" class="hidden max-w-2xl mx-auto mb-8">
+                     <div class="card bg-green-50 border-green-200">
+                         <div class="text-center">
+                             <div class="mx-auto h-16 w-16 bg-green-100 rounded-full flex items-center justify-center mb-4">
+                                 <svg class="h-8 w-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                 </svg>
+                             </div>
+                             <h3 class="text-xl font-semibold text-green-900 mb-2">Continue Your Progress</h3>
+                             <p class="text-green-700 mb-4">You have existing data in your SafeWork Culture Score. You can continue where you left off or upload additional documents.</p>
+                             <div class="bg-white rounded-lg p-4 mb-4">
+                                 <p class="text-sm text-gray-600 mb-1">Current Progress:</p>
+                                 <p class="text-lg font-semibold text-gray-900" id="progress-stats">0/44 questions completed (0%)</p>
+                             </div>
+                             <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                                 <button onclick="continueWithExistingData()" class="bg-green-600 hover:bg-green-700 text-white font-medium py-3 px-6 rounded-lg transition-colors duration-200">
+                                     <svg class="inline-block w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                     </svg>
+                                     Continue Dashboard
+                                 </button>
+                                 <button onclick="hideContinueSection()" class="bg-gray-600 hover:bg-gray-700 text-white font-medium py-3 px-6 rounded-lg transition-colors duration-200">
+                                     Upload New Documents
+                                 </button>
+                             </div>
+                         </div>
+                     </div>
+                 </div>
+
+                 <div class="card max-w-2xl mx-auto">
+                     <div class="text-center mb-8">
+                         <h3 class="text-xl font-semibold text-gray-900 mb-2">Upload Safety Documents</h3>
+                         <p class="text-gray-600">Upload multiple PDFs, Word documents, or images of your safety policies, procedures, and records</p>
+                     </div>
+
+                     <div class="space-y-6">
+                         <!-- Document Upload Area -->
+                         <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center transition-colors" onmouseover="this.style.borderColor='#00C57B'" onmouseout="this.style.borderColor='#d1d5db'">
+                             <div class="flex flex-col items-center space-y-4">
+                                 <svg class="h-16 w-16 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                                 </svg>
+                                 <div>
+                                                                         <p class="text-lg font-medium text-gray-900">Drag and drop multiple files here</p>
+                                    <p class="text-sm text-gray-600">or click to browse and select multiple files</p>
+                                 </div>
+                                 <div class="flex flex-col sm:flex-row gap-3">
+                                     <label class="btn-file cursor-pointer">
+                                         <input type="file" id="initial-document-upload" multiple accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png" class="hidden" onchange="handleInitialDocumentUpload(event)">
+                                         Choose Multiple Files
+                                     </label>
+                                     <button onclick="processInitialDocuments()" id="initial-process-btn" class="bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200 hidden">
+                                         Process Documents
+                                     </button>
+                                 </div>
+                             </div>
+                         </div>
+
+                         <!-- Uploaded Documents List -->
+                         <div id="initial-uploaded-documents" class="space-y-3">
+                             <!-- Uploaded documents will be listed here -->
+                         </div>
+
+                         <!-- Processing Status -->
+                         <div id="initial-processing-status" class="hidden">
+                             <div class="flex items-center space-x-3 p-4 rounded-lg" style="background-color: #E6F7F0;">
+                                 <div class="animate-spin rounded-full h-6 w-6 border-b-2" style="border-color: #00C57B;"></div>
+                                 <span style="color: #01232C;">Processing documents and extracting safety information...</span>
+                             </div>
+                         </div>
+
+                         <!-- Skip Option -->
+                         <div class="text-center pt-4 border-t border-gray-200">
+                             <p class="text-sm text-gray-600 mb-3">Don't have documents ready?</p>
+                             <button onclick="skipDocumentUpload()" class="font-medium" style="color: #00C57B;" onmouseover="this.style.color='#00A066'" onmouseout="this.style.color='#00C57B'">
+                                 Skip for now and start manually
+                             </button>
+                         </div>
+                     </div>
+                 </div>
+
+                 <!-- Help Section -->
+                 <div class="mt-12 max-w-2xl mx-auto">
+                     <div class="card">
+                         <h3 class="text-lg font-semibold text-gray-900 mb-4">What documents should I upload?</h3>
+                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                             <div class="flex items-start space-x-3">
+                                 <div class="mt-1 p-1 rounded-full bg-green-100">
+                                     <svg class="h-4 w-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                     </svg>
+                                 </div>
+                                 <div>
+                                     <p class="text-sm font-medium text-gray-900">Safety Policies</p>
+                                     <p class="text-xs text-gray-600">Employee handbooks, safety manuals</p>
+                                 </div>
+                             </div>
+                             <div class="flex items-start space-x-3">
+                                 <div class="mt-1 p-1 rounded-full bg-green-100">
+                                     <svg class="h-4 w-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                     </svg>
+                                 </div>
+                                 <div>
+                                     <p class="text-sm font-medium text-gray-900">Training Records</p>
+                                     <p class="text-xs text-gray-600">Safety training certificates, logs</p>
+                                 </div>
+                             </div>
+                             <div class="flex items-start space-x-3">
+                                 <div class="mt-1 p-1 rounded-full bg-green-100">
+                                     <svg class="h-4 w-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                     </svg>
+                                 </div>
+                                 <div>
+                                     <p class="text-sm font-medium text-gray-900">Incident Reports</p>
+                                     <p class="text-xs text-gray-600">Accident reports, near miss logs</p>
+                                 </div>
+                             </div>
+                             <div class="flex items-start space-x-3">
+                                 <div class="mt-1 p-1 rounded-full bg-green-100">
+                                     <svg class="h-4 w-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                     </svg>
+                                 </div>
+                                 <div>
+                                     <p class="text-sm font-medium text-gray-900">Audit Reports</p>
+                                     <p class="text-xs text-gray-600">Safety audits, inspection reports</p>
+                                 </div>
+                             </div>
+                         </div>
+                     </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Client Dashboard -->
+        <div id="client-dashboard" class="hidden min-h-screen bg-gray-50">
+            <header class="bg-white shadow-sm border-b border-gray-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex justify-between items-center py-4">
+                        <div class="flex items-center space-x-4">
+                            <div class="h-10 w-10 rounded-lg flex items-center justify-center" style="background-color: #00C57B;">
+                                <svg class="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h1 class="text-xl font-semibold text-gray-900">ScoreCard</h1>
+                                <p class="text-sm text-gray-600">Safety Management Dashboard</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4">
+                            <div class="text-right">
+                                <p class="text-sm font-medium text-gray-900" id="client-name">John Smith</p>
+                                <p class="text-xs text-gray-600" id="client-company">Acme Corporation</p>
+                            </div>
+                            <button onclick="logout()" class="p-2 text-gray-400 hover:text-gray-600 transition-colors">
+                                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="space-y-8">
+                    <!-- Welcome Section -->
+                    <div class="card">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h2 class="text-2xl font-bold text-gray-900" id="welcome-message">Welcome back, John! 👋</h2>
+                                <p class="text-gray-600 mt-1">Keep up the great work on your safety initiatives</p>
+                            </div>
+                            <!-- Prominent Level & XP Display -->
+                            <div class="bg-gradient-to-r from-yellow-50 to-orange-50 border-2 border-yellow-200 rounded-xl p-6 shadow-lg">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-6">
+                                        <div class="flex items-center justify-center w-16 h-16 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full shadow-lg">
+                                            <svg class="h-8 w-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                                            </svg>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="text-3xl font-bold text-gray-900" id="client-level">Level 8</div>
+                                            <div class="text-sm text-gray-600">Safety Champion</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-right ml-8">
+                                        <div class="text-2xl font-bold text-yellow-600" id="current-level-xp">650</div>
+                                        <div class="text-sm text-gray-600">XP</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Large XP Progress Bar -->
+                                <div class="mt-4">
+                                    <div class="flex justify-between text-sm text-gray-600 mb-2">
+                                        <span>Progress to Next Level</span>
+                                        <span id="xp-to-next">350 XP to go</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-6 shadow-inner">
+                                        <div class="bg-gradient-to-r from-yellow-400 via-yellow-500 to-orange-500 h-6 rounded-full transition-all duration-1000 ease-out shadow-lg" id="level-progress" style="width: 65%">
+                                            <div class="flex items-center justify-end h-full pr-2">
+                                                <span class="text-xs font-bold text-white">65%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Safety Score Overview -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-2">
+                            <div class="card">
+                                <div class="flex items-center justify-between mb-6">
+                                    <h3 class="text-lg font-semibold text-gray-900">SafeWork Culture Score</h3>
+                                    <div class="flex items-center space-x-2">
+                                        <svg class="h-5 w-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                                        </svg>
+                                        <span class="text-sm text-gray-600 capitalize">improving</span>
+                                    </div>
+                                </div>
+
+                                <!-- Safety Score Key -->
+                                <div class="space-y-3 mb-6 -mt-3">
+                                    <h4 class="font-medium text-gray-900 text-sm">Score Guide</h4>
+                                    <div class="space-y-1.5 text-xs">
+                                        <div class="flex items-center space-x-2">
+                                            <div class="w-2 h-2 rounded-full bg-green-600"></div>
+                                            <span class="text-green-700">Excellent (90-100)</span>
+                                        </div>
+                                        <div class="flex items-center space-x-2">
+                                            <div class="w-2 h-2 rounded-full bg-green-600"></div>
+                                            <span class="text-green-700">Good (75-89)</span>
+                                        </div>
+                                        <div class="flex items-center space-x-2">
+                                            <div class="w-2 h-2 rounded-full bg-yellow-600"></div>
+                                            <span class="text-yellow-700">Fair (60-74)</span>
+                                        </div>
+                                        <div class="flex items-center space-x-2">
+                                            <div class="w-2 h-2 rounded-full bg-red-600"></div>
+                                            <span class="text-red-700">Needs Improvement (0-59)</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Main Score Display -->
+                                <div class="text-center mb-8">
+                                    <div class="inline-flex items-center justify-center w-32 h-32 rounded-full border-4" style="background-color: #E6F7F0; border-color: #B3E6D1;">
+                                        <div class="text-center">
+                                            <div class="text-3xl font-bold" id="overall-score" style="color: #00C57B;">85</div>
+                                            <div class="text-sm text-gray-600">out of 100</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mt-4">
+                                        <div class="text-lg font-semibold" id="score-label" style="color: #00C57B;">Good</div>
+                                        <p class="text-sm text-gray-600 mt-1">Last updated: Today</p>
+                                    </div>
+                                </div>
+
+                                <!-- Category Breakdown -->
+                                <div class="space-y-4">
+                                    <h4 class="font-medium text-gray-900">Category Breakdown</h4>
+                                    <div class="space-y-3" id="category-breakdown">
+                                        <!-- Categories will be populated by JavaScript -->
+                                            </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Quick Stats -->
+                        <div class="space-y-6">
+                            <div class="card">
+                                <h3 class="text-lg font-semibold text-gray-900 mb-4">Quick Stats</h3>
+                                <div class="space-y-4">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm text-gray-600">Total Points</span>
+                                        <span class="font-semibold text-gray-900" id="total-points">1250</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm text-gray-600">Questions Completed</span>
+                                        <span class="font-semibold text-gray-900" id="questions-completed">21/50</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm text-gray-600">Completion Rate</span>
+                                        <span class="font-semibold text-gray-900" id="completion-rate">42%</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm text-gray-600">Achievements</span>
+                                        <span class="font-semibold text-gray-900" id="achievements">1/3</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm text-gray-600">Claims Lag Time</span>
+                                        <span class="font-semibold text-gray-900" id="claims-lag-time">Upload documents</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm text-gray-600">Pending Solutions</span>
+                                        <span class="font-semibold text-gray-900" id="pending-solutions">Upload documents</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Safety Categories -->
+                    <div class="card">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-semibold text-gray-900">Safety Categories</h3>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-sm text-gray-600" id="categories-summary">21/50</span>
+                                <div class="w-16 bg-gray-200 rounded-full h-2">
+                                    <div class="bg-green-600 h-2 rounded-full" id="categories-progress" style="width: 42%"></div>
+                                </div>
+                                <span class="text-sm font-medium text-gray-900">42%</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-6" id="categories-list">
+                            <!-- Categories will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                                         <!-- Document Upload Section -->
+                     <div class="card">
+                         <div class="flex items-center justify-between mb-6">
+                             <h3 class="text-lg font-semibold text-gray-900">Upload Safety Documents</h3>
+                             <div class="flex items-center space-x-2">
+                                 <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: #00C57B;">
+                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                                 </svg>
+                                 <span class="text-sm font-medium" style="color: #00C57B;">Auto-populate from documents</span>
+                             </div>
+                         </div>
+
+                         <div class="space-y-4">
+                             <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center transition-colors" onmouseover="this.style.borderColor='#00C57B'" onmouseout="this.style.borderColor='#d1d5db'">
+                                 <div class="flex flex-col items-center space-y-4">
+                                     <svg class="h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                                     </svg>
+                                     <div>
+                                         <p class="text-lg font-medium text-gray-900">Upload Safety Documents</p>
+                                         <p class="text-sm text-gray-600">Upload multiple PDFs, Word docs, or images to auto-populate your safety culture score</p>
+                                     </div>
+                                     <div class="flex flex-col sm:flex-row gap-3">
+                                         <label class="btn-file cursor-pointer">
+                                             <input type="file" id="document-upload" multiple accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png" class="hidden" onchange="handleDocumentUpload(event)">
+                                             Choose Multiple Files
+                                         </label>
+                                         <button onclick="processUploadedDocuments()" id="process-btn" class="bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200 hidden">
+                                             Process Documents
+                                         </button>
+                                     </div>
+                                 </div>
+                             </div>
+
+                             <!-- Uploaded Documents List -->
+                             <div id="uploaded-documents" class="space-y-3">
+                                 <!-- Uploaded documents will be listed here -->
+                             </div>
+
+                             <!-- Processing Status -->
+                             <div id="processing-status" class="hidden">
+                                 <div class="flex items-center space-x-3 p-4 rounded-lg" style="background-color: #E6F7F0;">
+                                     <div class="animate-spin rounded-full h-6 w-6 border-b-2" style="border-color: #00C57B;"></div>
+                                     <span style="color: #01232C;">Processing documents and extracting safety information...</span>
+                                 </div>
+                             </div>
+                        </div>
+                    </div>
+
+                    <!-- Missed Points Opportunities -->
+                    <div class="card">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-semibold text-gray-900">Missed Points Opportunities</h3>
+                            <div class="flex items-center space-x-2">
+                                <svg class="h-5 w-5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                                </svg>
+                                <span class="text-sm text-orange-600 font-medium" id="missed-points-total">0 points</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4" id="missed-points-list">
+                            <!-- Missed points opportunities will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+         // Configuration
+         const CONFIG = {
+             API_BASE_URL: 'http://localhost:5001/api', // Local API server
+             AUTH_ENDPOINT: '/auth/login',
+             USER_DATA_ENDPOINT: '/users',
+             LOGOUT_ENDPOINT: '/auth/logout'
+         };
+         
+         // Safety scoring criteria with 10 categories and 50 questions
+        const safetyCriteria = {
+            hazardIdentification: {
+                title: 'Hazard Identification, Reporting & Correction',
+                questions: [
+                    { id: 1, text: 'Does a system for hazard reporting exist, and is it actively used by employees?', points: 25, impact: 'high' },
+                    { id: 2, text: 'Are corrective actions documented and completed for reported hazards?', points: 30, impact: 'high' },
+                    { id: 3, text: 'Do supervisors respond to hazards within a specified timeframe?', points: 20, impact: 'medium' },
+                    { id: 4, text: 'Does management support employees who report unsafe acts/conditions?', points: 25, impact: 'high' },
+                    { id: 5, text: 'Do employees readily self-identify and correct hazards in their work areas?', points: 20, impact: 'medium' }
+                ]
+            },
+            incidentInvestigation: {
+                title: 'Incident Investigation & Trend Analysis',
+                questions: [
+                    { id: 6, text: 'Is there a written incident investigation program covering near misses?', points: 30, impact: 'high' },
+                    { id: 7, text: 'Are investigations completed within 24 hours of incidents?', points: 25, impact: 'high' },
+                    { id: 8, text: 'Do investigations include root cause analysis and corrective action follow-up?', points: 35, impact: 'high' },
+                    { id: 9, text: 'Are incident trends analyzed and communicated to supervisors?', points: 20, impact: 'medium' },
+                    { id: 10, text: 'Are corrective actions tracked until completion?', points: 25, impact: 'high' }
+                ]
+            },
+            machineGuarding: {
+                title: 'Machine Guarding & Energy Control',
+                questions: [
+                    { id: 11, text: 'Does the company have a machine guarding program that meets OSHA standards?', points: 40, impact: 'critical' },
+                    { id: 12, text: 'Are guards inspected regularly and never bypassed?', points: 35, impact: 'critical' },
+                    { id: 13, text: 'Has a lockout/tagout (LOTO) program been implemented and audited annually?', points: 45, impact: 'critical' },
+                    { id: 14, text: 'Are employees trained in LOTO by category (authorized, affected, others)?', points: 30, impact: 'high' },
+                    { id: 15, text: 'Are LOTO procedures enforced through audits and supervision?', points: 25, impact: 'high' }
+                ]
+            },
+            poweredIndustrialTrucks: {
+                title: 'Powered Industrial Trucks (Forklifts, Pallet Jacks, Lifts)',
+                questions: [
+                    { id: 16, text: 'Are all PIT operators properly trained and evaluated initially and every 3 years?', points: 35, impact: 'high' },
+                    { id: 17, text: 'Are daily pre-use inspections conducted on PITs?', points: 25, impact: 'medium' },
+                    { id: 18, text: 'Are PIT incident/near-miss reports completed and reviewed?', points: 20, impact: 'medium' },
+                    { id: 19, text: 'Are lift trucks maintained and inspected annually by certified technicians?', points: 30, impact: 'high' },
+                    { id: 20, text: 'Are PITs operated safely with enforced seat belt and propane cylinder protocols?', points: 25, impact: 'high' }
+                ]
+            },
+            slipsTripsFalls: {
+                title: 'Slips, Trips, Falls & Walking-Working Surfaces',
+                questions: [
+                    { id: 21, text: 'Does the company maintain a written Walking/Working Surfaces (WWS) program?', points: 25, impact: 'medium' },
+                    { id: 22, text: 'Are aisles, exits, and walkways kept clear and illuminated?', points: 20, impact: 'medium' },
+                    { id: 23, text: 'Are fixed ladders, stairs, and scaffolds inspected and compliant?', points: 30, impact: 'high' },
+                    { id: 24, text: 'Is fall protection equipment inspected daily and training documented?', points: 35, impact: 'high' },
+                    { id: 25, text: 'Are housekeeping inspections conducted routinely with accountability?', points: 20, impact: 'medium' }
+                ]
+            },
+            emergencyPreparedness: {
+                title: 'Emergency Preparedness',
+                questions: [
+                    { id: 26, text: 'Is there a written emergency action plan updated within the last 2 years?', points: 30, impact: 'high' },
+                    { id: 27, text: 'Are annual fire/emergency drills conducted with documentation?', points: 25, impact: 'medium' },
+                    { id: 28, text: 'Are first aid responders trained and available on every shift?', points: 35, impact: 'high' },
+                    { id: 29, text: 'Is an AED installed, maintained, and responders trained in its use?', points: 30, impact: 'high' },
+                    { id: 30, text: 'Are employees trained to respond to severe weather or power loss emergencies?', points: 20, impact: 'medium' }
+                ]
+            },
+            hazardCommunication: {
+                title: 'Hazard Communication (HazCom/GHS)',
+                questions: [
+                    { id: 31, text: 'Does the company maintain an up-to-date chemical inventory and SDS access?', points: 25, impact: 'medium' },
+                    { id: 32, text: 'Are employees trained on new GHS label elements and SDS format?', points: 20, impact: 'medium' },
+                    { id: 33, text: 'Are all chemical containers properly labeled, including secondary containers?', points: 25, impact: 'medium' },
+                    { id: 34, text: 'Are contractors/temporary workers trained in HazCom before starting work?', points: 20, impact: 'medium' },
+                    { id: 35, text: 'Is there an annual review of chemical inventory and SDS system?', points: 15, impact: 'low' }
+                ]
+            },
+            personalProtectiveEquipment: {
+                title: 'Personal Protective Equipment (PPE)',
+                questions: [
+                    { id: 36, text: 'Has the company completed a PPE hazard assessment for all tasks?', points: 30, impact: 'high' },
+                    { id: 37, text: 'Is PPE provided at no cost, with enforcement of proper use?', points: 25, impact: 'high' },
+                    { id: 38, text: 'Are employees trained on PPE use, care, and limitations?', points: 20, impact: 'medium' },
+                    { id: 39, text: 'Does management/committee review PPE fit and effectiveness annually?', points: 15, impact: 'low' },
+                    { id: 40, text: 'Are options for comfort and fit offered to encourage compliance?', points: 15, impact: 'low' }
+                ]
+            },
+            ergonomics: {
+                title: 'Ergonomics & Material Handling',
+                questions: [
+                    { id: 41, text: 'Does the company have a written ergonomics program?', points: 25, impact: 'medium' },
+                    { id: 42, text: 'Are workstations adjustable to maintain neutral postures?', points: 20, impact: 'medium' },
+                    { id: 43, text: 'Are two-person or mechanical lifts required for heavy/repetitive tasks?', points: 30, impact: 'high' },
+                    { id: 44, text: 'Is job rotation used to reduce repetitive strain?', points: 20, impact: 'medium' },
+                    { id: 45, text: 'Are employees trained annually on safe lifting and handling?', points: 25, impact: 'medium' }
+                ]
+            },
+            safetyTraining: {
+                title: 'Safety Training & Orientation',
+                questions: [
+                    { id: 46, text: 'Do all new hires receive a documented, job-specific safety orientation in their first week?', points: 30, impact: 'high' },
+                    { id: 47, text: 'Are periodic safety meetings conducted with hands-on demonstrations?', points: 25, impact: 'medium' },
+                    { id: 48, text: 'Is there a training matrix showing requirements by role?', points: 20, impact: 'medium' },
+                    { id: 49, text: 'Are training sessions evaluated for effectiveness and updated?', points: 20, impact: 'medium' },
+                    { id: 50, text: 'Do supervisors/managers attend the same safety training as employees?', points: 25, impact: 'high' }
+                ]
+            }
+        };
+
+                          // User data storage - will be populated with real data
+         const users = {
+             'JD@Safety.com': {
+                 name: 'Joe Doe',
+                 email: 'JD@Safety.com',
+                 company: 'Company Name TBD',
+                 level: 1,
+                 totalXP: 0,
+                 completedQuestions: [],
+                 achievements: 0,
+                 questionNotes: {},
+                 questionAnswers: {}
+             }
+         };
+
+                 let currentUser = null;
+         let uploadedDocuments = [];
+
+                 // Initial document upload page functions
+         function handleInitialDocumentUpload(event) {
+             const files = event.target.files;
+             if (files.length > 0) {
+                 uploadedDocuments = Array.from(files);
+                 displayInitialUploadedDocuments();
+                 document.getElementById('initial-process-btn').classList.remove('hidden');
+             }
+         }
+
+         function displayInitialUploadedDocuments() {
+             const container = document.getElementById('initial-uploaded-documents');
+             container.innerHTML = '';
+             
+             uploadedDocuments.forEach((file, index) => {
+                 const docElement = document.createElement('div');
+                 docElement.className = 'flex items-center justify-between p-3 bg-gray-50 rounded-lg';
+                 docElement.innerHTML = `
+                     <div class="flex items-center space-x-3">
+                         <svg class="h-5 w-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                         </svg>
+                         <div>
+                             <p class="text-sm font-medium text-gray-900">${file.name}</p>
+                             <p class="text-xs text-gray-600">${(file.size / 1024 / 1024).toFixed(2)} MB</p>
+                         </div>
+                     </div>
+                     <button onclick="removeInitialDocument(${index})" class="text-red-500 hover:text-red-700">
+                         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                         </svg>
+                     </button>
+                 `;
+                 container.appendChild(docElement);
+             });
+         }
+
+         function removeInitialDocument(index) {
+             uploadedDocuments.splice(index, 1);
+             displayInitialUploadedDocuments();
+             if (uploadedDocuments.length === 0) {
+                 document.getElementById('initial-process-btn').classList.add('hidden');
+             }
+         }
+
+         async function processInitialDocuments() {
+             if (uploadedDocuments.length === 0) return;
+             
+             document.getElementById('initial-processing-status').classList.remove('hidden');
+             document.getElementById('initial-process-btn').classList.add('hidden');
+             
+             try {
+                 // Process documents with AI/ML analysis
+                 const extractedData = await extractSafetyDataFromDocuments();
+                 populateScorecardFromDocuments(extractedData);
+                 
+                 document.getElementById('initial-processing-status').classList.add('hidden');
+                 
+                 // Show success message with processing results and redirect to dashboard
+                 const foundCategories = Object.values(extractedData).filter(data => data.found && data.category !== 'companyName').length;
+                 let message = `Documents processed successfully! Found evidence for ${foundCategories} safety categories.`;
+                 if (extractedData.companyName && extractedData.companyName.found) {
+                     message += ` Company name extracted: ${extractedData.companyName.name}.`;
+                 }
+                 message += ' Redirecting to dashboard...';
+                 showNotification(message, 'success');
+                 
+                 setTimeout(() => {
+                     showClientDashboard();
+                 }, 2000);
+                 
+             } catch (error) {
+                 console.error('Error processing documents:', error);
+                 document.getElementById('initial-processing-status').classList.add('hidden');
+                 document.getElementById('initial-process-btn').classList.remove('hidden');
+                 showNotification('Error processing documents. Please try again.', 'error');
+             }
+         }
+
+                 function skipDocumentUpload() {
+            showClientDashboard();
+        }
+        
+        function continueWithExistingData() {
+            showClientDashboard();
+        }
+        
+        function hideContinueSection() {
+            const continueSection = document.getElementById('continue-existing-data');
+            continueSection.classList.add('hidden');
+        }
+        
+        function showLoginChoicePage() {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('login-choice-page').classList.remove('hidden');
+            
+            // Update user info in choice page
+            document.getElementById('choice-client-name').textContent = currentUser.name;
+            document.getElementById('choice-client-company').textContent = currentUser.company;
+            
+            // Update progress stats
+            const completedQuestions = Object.values(currentUser.questionAnswers || {}).filter(answer => answer === 'yes' || answer === 'no').length;
+            const totalQuestions = 44; // Updated to match new question count
+            const progressPercentage = Math.round((completedQuestions / totalQuestions) * 100);
+            
+            document.getElementById('choice-progress-stats').textContent = `${completedQuestions}/${totalQuestions} questions completed (${progressPercentage}%)`;
+        }
+        
+        function continueToDashboard() {
+            document.getElementById('login-choice-page').classList.add('hidden');
+            showClientDashboard();
+        }
+        
+        function uploadMoreDocuments() {
+            document.getElementById('login-choice-page').classList.add('hidden');
+            showDocumentUploadPage();
+        }
+
+                 function showDocumentUploadPage() {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('document-upload-page').classList.remove('hidden');
+            
+            // Update user info in upload page
+            document.getElementById('upload-client-name').textContent = currentUser.name;
+            document.getElementById('upload-client-company').textContent = currentUser.company;
+            
+            // Check if user has existing data and show continue option
+            const hasExistingData = Object.keys(currentUser.questionAnswers || {}).length > 0;
+            const continueSection = document.getElementById('continue-existing-data');
+            
+            if (hasExistingData) {
+                continueSection.classList.remove('hidden');
+                
+                // Update continue section with progress info
+                const completedQuestions = Object.values(currentUser.questionAnswers || {}).filter(answer => answer === 'yes' || answer === 'no').length;
+                const totalQuestions = 44; // Updated to match new question count
+                const progressPercentage = Math.round((completedQuestions / totalQuestions) * 100);
+                
+                document.getElementById('progress-stats').textContent = `${completedQuestions}/${totalQuestions} questions completed (${progressPercentage}%)`;
+            } else {
+                continueSection.classList.add('hidden');
+            }
+        }
+
+         // Document upload and processing functions
+         function handleDocumentUpload(event) {
+             const files = event.target.files;
+             if (files.length > 0) {
+                 uploadedDocuments = Array.from(files);
+                 displayUploadedDocuments();
+                 document.getElementById('process-btn').classList.remove('hidden');
+             }
+         }
+
+         function displayUploadedDocuments() {
+             const container = document.getElementById('uploaded-documents');
+             container.innerHTML = '';
+             
+             uploadedDocuments.forEach((file, index) => {
+                 const docElement = document.createElement('div');
+                 docElement.className = 'flex items-center justify-between p-3 bg-gray-50 rounded-lg';
+                 docElement.innerHTML = `
+                     <div class="flex items-center space-x-3">
+                         <svg class="h-5 w-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                         </svg>
+                         <div>
+                             <p class="text-sm font-medium text-gray-900">${file.name}</p>
+                             <p class="text-xs text-gray-600">${(file.size / 1024 / 1024).toFixed(2)} MB</p>
+                         </div>
+                     </div>
+                     <button onclick="removeDocument(${index})" class="text-red-500 hover:text-red-700">
+                         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                         </svg>
+                     </button>
+                 `;
+                 container.appendChild(docElement);
+             });
+         }
+
+         function removeDocument(index) {
+             uploadedDocuments.splice(index, 1);
+             displayUploadedDocuments();
+             if (uploadedDocuments.length === 0) {
+                 document.getElementById('process-btn').classList.add('hidden');
+             }
+         }
+
+         async function processUploadedDocuments() {
+             if (uploadedDocuments.length === 0) return;
+             
+             document.getElementById('processing-status').classList.remove('hidden');
+             document.getElementById('process-btn').classList.add('hidden');
+             
+             try {
+                 // Process documents with AI/ML analysis
+                 const extractedData = await extractSafetyDataFromDocuments();
+                 populateScorecardFromDocuments(extractedData);
+                 
+                 document.getElementById('processing-status').classList.add('hidden');
+                 document.getElementById('process-btn').classList.remove('hidden');
+                 
+                 // Show success message with processing results
+                 const foundCategories = Object.values(extractedData).filter(data => data.found).length;
+                 showNotification(`Documents processed successfully! Found evidence for ${foundCategories} safety categories.`, 'success');
+                 
+             } catch (error) {
+                 console.error('Error processing documents:', error);
+                 document.getElementById('processing-status').classList.add('hidden');
+                 document.getElementById('process-btn').classList.remove('hidden');
+                 showNotification('Error processing documents. Please try again.', 'error');
+             }
+         }
+
+         // AI/ML Document Processing Functions
+                 async function extractSafetyDataFromDocuments() {
+            const extractedData = {};
+            
+            // First, check if API server is running
+            try {
+                console.log('Checking API server health...');
+                const healthResponse = await fetch('http://localhost:5001/api/health');
+                if (healthResponse.ok) {
+                    console.log('API server is running');
+                } else {
+                    console.log('API server health check failed');
+                }
+            } catch (error) {
+                console.log('API server is not running, falling back to mock processing');
+                // Fall back to mock processing
+                return await extractSafetyDataFromDocumentsMock();
+            }
+            
+            // Process each uploaded document using the real API
+            for (const file of uploadedDocuments) {
+                try {
+                    console.log(`Processing file: ${file.name}`);
+                    
+                    // Create FormData to send file to API
+                    const formData = new FormData();
+                    formData.append('file', file);
+                    
+                    // Call the real API endpoint
+                    console.log('Making API call to http://localhost:5001/api/process-document');
+                    const response = await fetch('http://localhost:5001/api/process-document', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    console.log('API response status:', response.status, response.statusText);
+                    
+                    if (!response.ok) {
+                        throw new Error(`API call failed: ${response.status} ${response.statusText}`);
+                    }
+                    
+                    const apiResult = await response.json();
+                    console.log('API result:', apiResult);
+                    console.log('API result company_name:', apiResult.company_name);
+                    console.log('API result extracted_answers:', apiResult.extracted_answers);
+                    console.log('API result categories:', apiResult.categories);
+                    
+                    // Extract company name from API result
+                    if (apiResult.company_name) {
+                        extractedData.companyName = {
+                            found: true,
+                            name: apiResult.company_name,
+                            confidence: apiResult.confidence_score || 0.9
+                        };
+                        console.log(`Company name extracted from API: ${apiResult.company_name}`);
+                    }
+                    
+                    // Process categories from API result
+                    if (apiResult.categories) {
+                        Object.entries(apiResult.categories).forEach(([category, data]) => {
+                            if (!extractedData[category]) {
+                                extractedData[category] = { found: false, evidence: [], confidence: 0 };
+                            }
+                            
+                            if (data.found) {
+                                extractedData[category].found = true;
+                                extractedData[category].evidence.push(...(data.evidence || []));
+                                extractedData[category].confidence = Math.max(
+                                    extractedData[category].confidence, 
+                                    data.confidence || 0.8
+                                );
+                            }
+                        });
+                    }
+                    
+                    // Process extracted answers from API result
+                    if (apiResult.extracted_answers) {
+                        // Map API response field names to SafeWork Culture Score question IDs
+                        // The mock API returns numeric keys ('1', '2', '3', etc.)
+                        const fieldMappings = {
+                            '1': 1,   // Safety Director
+                            '2': 2,   // Safety Committee Established
+                            '3': 3,   // Committee meeting frequency
+                            '4': 4,   // Safety Committee Presents
+                            '5': 5,   // What is reviewed by committee
+                            '6': 6,   // Supervisors accountable
+                            '7': 7,   // Safety meetings
+                            '8': 8,   // Safety training program
+                            '9': 9,   // Safety incentive program
+                            '10': 10, // Slip & Fall Prevention
+                            '11': 11, // Proper lifting program
+                            '12': 12, // PPE program
+                            '13': 13, // Equipment safeguards
+                            '14': 14, // Equipment inspection/maintenance
+                            '15': 15, // Hazardous materials communication
+                            '16': 16, // Accident investigation
+                            '17': 17, // Return to work program
+                            '18': 18, // Full pay on modified duty
+                            '19': 19, // Written or informal
+                            '20': 20, // Modified duty offered
+                            '21': 21, // Safety recommendations
+                            '22': 22, // Loss control recommendations
+                            '23': 23, // Housekeeping/cleanliness
+                            '24': 24, // Condition of equipment
+                            '25': 25, // Maintenance handles custodial
+                            '26': 26, // Housekeeping assists
+                            '27': 27, // Employees maintain exterior
+                            '28': 28, // Top loss driver
+                            '29': 29, // Exterior slips trips falls
+                            '30': 30, // Interior slips trips falls
+                            '31': 31, // Falls from elevation
+                            '32': 32, // Combative clients
+                            '33': 33, // Motor vehicle accidents
+                            '34': 34, // Ergonomic/repetitive motion
+                            '35': 35, // Lifting/manual handling
+                            '36': 36, // Struck by/against objects
+                            '37': 37, // Proper safeguards
+                            '38': 38, // Driver safety program
+                            '39': 39, // MVR frequency
+                            '40': 40, // MVR criteria/procedures
+                            '41': 41  // Vehicle inspection/maintenance
+                        };
+                        
+                        Object.entries(apiResult.extracted_answers).forEach(([fieldName, answer]) => {
+                            console.log(`Processing field: ${fieldName} = ${answer}`);
+                                                        const cultureScoreQuestionId = fieldMappings[fieldName];
+                            console.log(`Field ${fieldName} maps to question ID: ${cultureScoreQuestionId}`);
+
+                            if (cultureScoreQuestionId && answer && answer !== '') {
+                                extractedData[`question_${cultureScoreQuestionId}`] = {
+                                    found: true,
+                                    answer: answer,
+                                    confidence: 0.9,
+                                    evidence: [`Extracted from ${fieldName} field`]
+                                };
+                                console.log(`Mapped ${fieldName} to question ${cultureScoreQuestionId} with answer: ${answer}`);
+                            } else {
+                                console.log(`Skipping field ${fieldName}: cultureScoreQuestionId=${cultureScoreQuestionId}, answer="${answer}"`);
+                            }
+                        });
+                    }
+                    
+                } catch (error) {
+                    console.error(`Error processing file ${file.name}:`, error);
+                    // Fall back to mock processing if API fails
+                    try {
+                        const fileContent = await extractTextFromFile(file);
+                        const fileAnalysis = analyzeSafetyContent(fileContent, file.name);
+                        
+                        // Merge findings from this file into overall results
+                        Object.entries(fileAnalysis).forEach(([category, data]) => {
+                            if (!extractedData[category]) {
+                                extractedData[category] = { found: false, evidence: [], confidence: 0 };
+                            }
+                            
+                            if (data.found) {
+                                extractedData[category].found = true;
+                                extractedData[category].evidence.push(...data.evidence);
+                                extractedData[category].confidence = Math.max(
+                                    extractedData[category].confidence, 
+                                    data.confidence
+                                );
+                            }
+                        });
+                    } catch (fallbackError) {
+                        console.error(`Fallback processing also failed for ${file.name}:`, fallbackError);
+                    }
+                }
+            }
+            
+            // Clean up evidence arrays and calculate final confidence
+            Object.entries(extractedData).forEach(([category, data]) => {
+                if (data.found) {
+                    data.evidence = [...new Set(data.evidence)]; // Remove duplicates
+                    data.confidence = Math.min(data.confidence, 0.95); // Cap confidence
+                }
+            });
+            
+            console.log('Final extracted data:', extractedData);
+            return extractedData;
+        }
+        
+        // Mock processing function for when API is not available
+        async function extractSafetyDataFromDocumentsMock() {
+            console.log('Using mock processing...');
+            const extractedData = {};
+            
+            // Process each uploaded document with mock data
+            for (const file of uploadedDocuments) {
+                try {
+                    const fileContent = await extractTextFromFile(file);
+                    const fileAnalysis = analyzeSafetyContent(fileContent, file.name);
+                    
+                    // Merge findings from this file into overall results
+                    Object.entries(fileAnalysis).forEach(([category, data]) => {
+                        if (!extractedData[category]) {
+                            extractedData[category] = { found: false, evidence: [], confidence: 0 };
+                        }
+                        
+                        if (data.found) {
+                            extractedData[category].found = true;
+                            extractedData[category].evidence.push(...data.evidence);
+                            extractedData[category].confidence = Math.max(
+                                extractedData[category].confidence, 
+                                data.confidence
+                            );
+                        }
+                    });
+                    
+                } catch (error) {
+                    console.error(`Error processing file ${file.name}:`, error);
+                }
+            }
+            
+            console.log('Mock extracted data:', extractedData);
+            return extractedData;
+        }
+
+                 function extractCompanyNameFromContent(content, fileName) {
+            console.log(`Extracting company name from file: ${fileName}`);
+            console.log(`Content preview: ${content.substring(0, 200)}...`);
+            
+            // Common patterns for company/insured names in insurance and safety documents
+            const companyPatterns = [
+                // Insurance policy patterns
+                /insured\s*:?\s*([A-Z][A-Za-z\s&.,'-]+(?:Inc|LLC|Corp|Corporation|Company|Co|Ltd|Limited)?)/i,
+                /policyholder\s*:?\s*([A-Z][A-Za-z\s&.,'-]+(?:Inc|LLC|Corp|Corporation|Company|Co|Ltd|Limited)?)/i,
+                /client\s*:?\s*([A-Z][A-Za-z\s&.,'-]+(?:Inc|LLC|Corp|Corporation|Company|Co|Ltd|Limited)?)/i,
+                /company\s*:?\s*([A-Z][A-Za-z\s&.,'-]+(?:Inc|LLC|Corp|Corporation|Company|Co|Ltd|Limited)?)/i,
+                
+                // Safety document patterns
+                /facility\s*:?\s*([A-Z][A-Za-z\s&.,'-]+(?:Inc|LLC|Corp|Corporation|Company|Co|Ltd|Limited)?)/i,
+                /site\s*:?\s*([A-Z][A-Za-z\s&.,'-]+(?:Inc|LLC|Corp|Corporation|Company|Co|Ltd|Limited)?)/i,
+                /location\s*:?\s*([A-Z][A-Za-z\s&.,'-]+(?:Inc|LLC|Corp|Corporation|Company|Co|Ltd|Limited)?)/i,
+                
+                // Header patterns
+                /^([A-Z][A-Za-z\s&.,'-]+(?:Inc|LLC|Corp|Corporation|Company|Co|Ltd|Limited)?)\s*$/m,
+                
+                // Document title patterns
+                /safety\s+(?:program|manual|policy|procedures?)\s+(?:for\s+)?([A-Z][A-Za-z\s&.,'-]+(?:Inc|LLC|Corp|Corporation|Company|Co|Ltd|Limited)?)/i,
+                /([A-Z][A-Za-z\s&.,'-]+(?:Inc|LLC|Corp|Corporation|Company|Co|Ltd|Limited)?)\s+(?:safety|insurance|policy)/i
+            ];
+            
+            // Try to extract from filename first
+            const fileNameMatch = fileName.match(/([A-Z][A-Za-z\s&.,'-]+(?:Inc|LLC|Corp|Corporation|Company|Co|Ltd|Limited)?)/);
+            console.log(`Filename match:`, fileNameMatch);
+            if (fileNameMatch && fileNameMatch[1].length > 3) {
+                console.log(`Found company name in filename: ${fileNameMatch[1].trim()}`);
+                return fileNameMatch[1].trim();
+            }
+            
+            // Try patterns in content
+            for (let i = 0; i < companyPatterns.length; i++) {
+                const pattern = companyPatterns[i];
+                const match = content.match(pattern);
+                console.log(`Pattern ${i} match:`, match);
+                if (match && match[1]) {
+                    const companyName = match[1].trim();
+                    console.log(`Potential company name: "${companyName}"`);
+                    // Filter out common false positives
+                    if (companyName.length > 3 && 
+                        !companyName.match(/^(the|and|or|of|in|at|on|for|with|by)$/i) &&
+                        !companyName.match(/^\d+$/) &&
+                        !companyName.match(/^(page|section|chapter|part|document|report|manual|policy|procedure)/i)) {
+                        console.log(`Valid company name found: ${companyName}`);
+                        return companyName;
+                    } else {
+                        console.log(`Company name filtered out: ${companyName}`);
+                    }
+                }
+            }
+            
+            return null;
+        }
+
+        async function extractTextFromFile(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                 
+                 reader.onload = function(e) {
+                     try {
+                         let content = '';
+                         
+                         if (file.type === 'text/plain' || file.name.endsWith('.txt')) {
+                             content = e.target.result;
+                         } else if (file.type === 'application/pdf' || file.name.endsWith('.pdf')) {
+                             // For PDFs, we'd need a PDF.js library in a real implementation
+                             // For now, we'll simulate text extraction
+                             content = simulatePDFTextExtraction(e.target.result);
+                         } else if (file.type.includes('word') || file.name.endsWith('.doc') || file.name.endsWith('.docx')) {
+                             // For Word docs, we'd need a library like mammoth.js
+                             // For now, we'll simulate text extraction
+                             content = simulateWordTextExtraction(e.target.result);
+                         } else if (file.type.includes('image')) {
+                             // For images, we'd need OCR capabilities
+                             // For now, we'll simulate text extraction from image
+                             content = simulateImageTextExtraction(e.target.result);
+                         }
+                         
+                         resolve(content);
+                     } catch (error) {
+                         reject(error);
+                     }
+                 };
+                 
+                 reader.onerror = reject;
+                 
+                 if (file.type.includes('text') || file.type.includes('pdf') || file.type.includes('word')) {
+                     reader.readAsText(file);
+                 } else if (file.type.includes('image')) {
+                     reader.readAsDataURL(file);
+                 } else {
+                     reject(new Error('Unsupported file type'));
+                 }
+             });
+         }
+
+         function analyzeSafetyContent(content, fileName) {
+             const analysis = {};
+             const lowerContent = content.toLowerCase();
+             const fileNameLower = fileName.toLowerCase();
+             
+             // Define safety keywords and patterns for each category
+             const safetyPatterns = {
+                 hazardReporting: {
+                     keywords: ['hazard', 'reporting', 'incident report', 'near miss', 'unsafe condition', 'unsafe act'],
+                     patterns: [
+                         /hazard\s+reporting\s+system/i,
+                         /incident\s+reporting\s+procedure/i,
+                         /near\s+miss\s+report/i,
+                         /unsafe\s+condition\s+report/i
+                     ],
+                     evidence: []
+                 },
+                 incidentInvestigation: {
+                     keywords: ['investigation', 'root cause', 'corrective action', 'follow up', 'analysis'],
+                     patterns: [
+                         /incident\s+investigation/i,
+                         /root\s+cause\s+analysis/i,
+                         /corrective\s+action/i,
+                         /investigation\s+procedure/i
+                     ],
+                     evidence: []
+                 },
+                 machineGuarding: {
+                     keywords: ['machine guard', 'lockout', 'tagout', 'loto', 'safety guard', 'equipment guard'],
+                     patterns: [
+                         /machine\s+guarding/i,
+                         /lockout\s+tagout/i,
+                         /loto\s+procedure/i,
+                         /safety\s+guard/i
+                     ],
+                     evidence: []
+                 },
+                 emergencyPreparedness: {
+                     keywords: ['emergency', 'evacuation', 'fire drill', 'first aid', 'aed', 'emergency plan'],
+                     patterns: [
+                         /emergency\s+action\s+plan/i,
+                         /evacuation\s+procedure/i,
+                         /fire\s+drill/i,
+                         /first\s+aid/i
+                     ],
+                     evidence: []
+                 },
+                 ppeAssessment: {
+                     keywords: ['ppe', 'personal protective equipment', 'safety equipment', 'protective gear'],
+                     patterns: [
+                         /ppe\s+assessment/i,
+                         /personal\s+protective\s+equipment/i,
+                         /safety\s+equipment/i,
+                         /protective\s+gear/i
+                     ],
+                     evidence: []
+                 },
+                 poweredIndustrialTrucks: {
+                     keywords: ['forklift', 'pit', 'powered industrial truck', 'lift truck', 'pallet jack'],
+                     patterns: [
+                         /forklift\s+training/i,
+                         /pit\s+operator/i,
+                         /powered\s+industrial\s+truck/i,
+                         /lift\s+truck/i
+                     ],
+                     evidence: []
+                 },
+                 slipsTripsFalls: {
+                     keywords: ['slip', 'trip', 'fall', 'walking surface', 'housekeeping', 'aisle'],
+                     patterns: [
+                         /slip\s+trip\s+fall/i,
+                         /walking\s+surface/i,
+                         /housekeeping/i,
+                         /aisle\s+clear/i
+                     ],
+                     evidence: []
+                 },
+                 hazardCommunication: {
+                     keywords: ['hazcom', 'chemical', 'sds', 'safety data sheet', 'ghs', 'label'],
+                     patterns: [
+                         /hazard\s+communication/i,
+                         /chemical\s+inventory/i,
+                         /safety\s+data\s+sheet/i,
+                         /ghs\s+label/i
+                     ],
+                     evidence: []
+                 },
+                 ergonomics: {
+                     keywords: ['ergonomic', 'ergonomics', 'lifting', 'posture', 'workstation'],
+                     patterns: [
+                         /ergonomic\s+program/i,
+                         /lifting\s+procedure/i,
+                         /workstation\s+adjustment/i,
+                         /neutral\s+posture/i
+                     ],
+                     evidence: []
+                 },
+                 safetyTraining: {
+                     keywords: ['training', 'orientation', 'safety meeting', 'certification', 'competency'],
+                     patterns: [
+                         /safety\s+training/i,
+                         /orientation\s+program/i,
+                         /safety\s+meeting/i,
+                         /training\s+matrix/i
+                     ],
+                     evidence: []
+                 }
+             };
+             
+             // Analyze content for each safety category
+             Object.entries(safetyPatterns).forEach(([category, pattern]) => {
+                 let found = false;
+                 let confidence = 0;
+                 const evidence = [];
+                 
+                 // Check for keyword matches
+                 const keywordMatches = pattern.keywords.filter(keyword => 
+                     lowerContent.includes(keyword.toLowerCase())
+                 );
+                 
+                 // Check for pattern matches
+                 const patternMatches = pattern.patterns.filter(regex => 
+                     regex.test(content)
+                 );
+                 
+                 // Calculate confidence based on matches
+                 if (keywordMatches.length > 0 || patternMatches.length > 0) {
+                     found = true;
+                     
+                     // Base confidence on number of matches
+                     confidence = Math.min(0.3 + (keywordMatches.length * 0.1) + (patternMatches.length * 0.15), 0.9);
+                     
+                     // Add evidence from matches
+                     if (keywordMatches.length > 0) {
+                         evidence.push(`Found safety keywords: ${keywordMatches.join(', ')}`);
+                     }
+                     
+                     if (patternMatches.length > 0) {
+                         evidence.push(`Found safety procedures/patterns in ${fileName}`);
+                     }
+                     
+                     // Extract relevant sentences containing safety terms
+                     const sentences = content.split(/[.!?]+/);
+                     const relevantSentences = sentences.filter(sentence => 
+                         pattern.keywords.some(keyword => 
+                             sentence.toLowerCase().includes(keyword.toLowerCase())
+                         )
+                     ).slice(0, 2); // Limit to 2 most relevant sentences
+                     
+                     if (relevantSentences.length > 0) {
+                         evidence.push(`Relevant content: "${relevantSentences[0].trim()}"`);
+                     }
+                 }
+                 
+                 // Check file name for category relevance
+                 if (fileNameLower.includes(category.replace(/([A-Z])/g, ' $1').toLowerCase())) {
+                     found = true;
+                     confidence = Math.max(confidence, 0.4);
+                     evidence.push(`File name indicates ${category} content`);
+                 }
+                 
+                 if (found) {
+                     analysis[category] = {
+                         found: true,
+                         evidence: evidence,
+                         confidence: confidence
+                     };
+                 }
+             });
+             
+             return analysis;
+         }
+
+         function simulatePDFTextExtraction(pdfData) {
+             // In a real implementation, this would use PDF.js or similar library
+             // For now, return a simulated text content based on common safety document patterns
+             return `
+                 Safety Management System
+                 
+                 Hazard Reporting System
+                 Our company maintains a comprehensive hazard reporting system that allows employees to report unsafe conditions and near misses. All reports are reviewed within 24 hours and corrective actions are documented.
+                 
+                 Incident Investigation
+                 All incidents and near misses are investigated using root cause analysis methodology. Investigations are completed within 48 hours and include follow-up actions to prevent recurrence.
+                 
+                 Machine Guarding Program
+                 All machinery is equipped with appropriate guards that meet OSHA standards. Guards are inspected monthly and never bypassed during operation.
+                 
+                 Emergency Preparedness
+                 Emergency action plans are updated annually and include evacuation procedures, fire drills, and first aid response protocols.
+                 
+                 Personal Protective Equipment
+                 PPE hazard assessments have been completed for all job tasks. Required PPE is provided at no cost to employees.
+             `;
+         }
+
+         function simulateWordTextExtraction(wordData) {
+             // In a real implementation, this would use mammoth.js or similar library
+             return `
+                 Safety Training Program
+                 
+                 New employee orientation includes job-specific safety training in the first week. All training is documented and competency is verified.
+                 
+                 Powered Industrial Truck Training
+                 All PIT operators receive initial training and are evaluated every 3 years. Daily pre-use inspections are required.
+                 
+                 Hazard Communication
+                 Chemical inventory is maintained and SDS access is available to all employees. GHS labeling is implemented throughout the facility.
+             `;
+         }
+
+         function simulateImageTextExtraction(imageData) {
+             // In a real implementation, this would use OCR capabilities
+             return `
+                 Safety Audit Report
+                 
+                 Recent safety audit findings indicate compliance with most safety standards. Areas for improvement include additional training for new procedures.
+                 
+                 Housekeeping Program
+                 Regular housekeeping inspections are conducted with accountability measures in place.
+             `;
+         }
+
+                 function populateScorecardFromDocuments(extractedData) {
+            console.log('Populating scorecard from extracted data:', extractedData);
+            
+            // Add uploaded documents to current user
+            if (!currentUser.uploadedDocuments) {
+                currentUser.uploadedDocuments = [];
+            }
+            // Add any new documents that aren't already tracked
+            uploadedDocuments.forEach(doc => {
+                if (!currentUser.uploadedDocuments.find(existing => existing.name === doc.name)) {
+                    currentUser.uploadedDocuments.push(doc);
+                }
+            });
+            
+            let updatedCount = 0;
+            
+            Object.entries(extractedData).forEach(([key, data]) => {
+                console.log(`Processing key: ${key}, data:`, data);
+                
+                if (data.found) {
+                    // Handle company name extraction
+                    if (key === 'companyName' && data.name) {
+                        currentUser.company = data.name;
+                        console.log(`Company name extracted and set: ${data.name}`);
+                    } 
+                    // Handle direct question answers from API
+                    else if (key.startsWith('question_') && data.answer) {
+                        const questionId = parseInt(key.replace('question_', ''));
+                        console.log(`Processing question key: ${key}, questionId: ${questionId}, answer: ${data.answer}`);
+                        console.log(`Current user answers:`, currentUser.questionAnswers);
+                        console.log(`Question ${questionId} already answered:`, !!currentUser.questionAnswers[questionId]);
+                        
+                        if (questionId && !currentUser.questionAnswers[questionId]) {
+                            currentUser.questionAnswers[questionId] = data.answer;
+                            currentUser.questionNotes[questionId] = '';
+                            updatedCount++;
+                            console.log(`Question ${questionId} populated with answer: ${data.answer}`);
+                        } else {
+                            console.log(`Question ${questionId} not populated - already answered or invalid ID`);
+                        }
+                    }
+                    // Handle category-based mappings (fallback for mock data)
+                    else {
+                        const questionMappings = {
+                            hazardReporting: [1, 2, 3],
+                            incidentInvestigation: [6, 7, 8],
+                            machineGuarding: [11, 12, 13],
+                            emergencyPreparedness: [26, 27, 28],
+                            ppeAssessment: [36, 37, 38],
+                            poweredIndustrialTrucks: [16, 17, 18],
+                            slipsTripsFalls: [21, 22, 23],
+                            hazardCommunication: [31, 32, 33],
+                            ergonomics: [41, 42, 43],
+                            safetyTraining: [46, 47, 48]
+                        };
+                        
+                        const questionIds = questionMappings[key] || [];
+                        questionIds.forEach(questionId => {
+                            if (!currentUser.questionAnswers[questionId]) {
+                                currentUser.questionAnswers[questionId] = 'yes';
+                                currentUser.questionNotes[questionId] = '';
+                                updatedCount++;
+                                console.log(`Question ${questionId} populated from category: ${key}`);
+                            }
+                        });
+                    }
+                }
+            });
+             
+             if (updatedCount > 0) {
+                 // Update XP and level based on new answers
+                 updateUserProgress();
+                 
+                 // Save the updated data
+                 saveUserData();
+                 
+                 // Refresh dashboard
+                 showClientDashboard();
+                 
+                 console.log(`Updated ${updatedCount} questions from uploaded documents`);
+                 console.log('Extracted data:', extractedData);
+             } else {
+                 console.log('No questions updated. Extracted data:', extractedData);
+             }
+         }
+
+         function updateUserProgress() {
+             // Calculate new XP based on "yes" answers
+             const earnedPoints = calculateEarnedPoints();
+             const newXP = earnedPoints * 2; // 2 XP per point earned
+             
+             currentUser.totalXP = newXP;
+             
+             // Calculate new level (every 500 XP = 1 level)
+             const newLevel = Math.floor(newXP / 500) + 1;
+             currentUser.level = newLevel;
+             
+             // Update achievements based on completion
+             const completedQuestions = Object.values(currentUser.questionAnswers || {}).filter(answer => answer === 'yes' || answer === 'no').length;
+             if (completedQuestions >= 10) currentUser.achievements = Math.max(currentUser.achievements, 1);
+             if (completedQuestions >= 25) currentUser.achievements = Math.max(currentUser.achievements, 2);
+             if (completedQuestions >= 40) currentUser.achievements = Math.max(currentUser.achievements, 3);
+         }
+
+         function showNotification(message, type = 'info') {
+             // Create notification element
+             const notification = document.createElement('div');
+             notification.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg z-50 ${
+                 type === 'success' ? 'bg-green-500 text-white' : 
+                 type === 'error' ? 'bg-red-500 text-white' : 
+                 'text-white'
+             }`;
+             
+             if (type === 'info') {
+                 notification.style.backgroundColor = '#00C57B';
+             }
+             
+             const icon = type === 'error' ? 
+                 '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>' :
+                 '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>';
+             
+             notification.innerHTML = `
+                 <div class="flex items-center space-x-2">
+                     <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                         ${icon}
+                     </svg>
+                     <span>${message}</span>
+                 </div>
+             `;
+             
+             document.body.appendChild(notification);
+             
+             // Remove notification after 5 seconds
+             setTimeout(() => {
+                 notification.remove();
+             }, 5000);
+         }
+
+        // Login form handler
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+             // TODO: Replace with real authentication
+             // This is where you would integrate with your backend authentication system
+             authenticateUser(email, password);
+         });
+         
+         function authenticateUser(email, password) {
+                         // Simple authentication for demo purposes
+            if (email === 'kris@compscience.com' && password === 'password') {
+                // God mode access - show all clients data
+                currentUser = {
+                    id: 'god_mode',
+                    email: email,
+                    name: 'Kris (God Mode)',
+                    company: 'All Clients Overview',
+                    level: 10,
+                    totalXP: 9999,
+                    achievements: 3,
+                    questionAnswers: {},
+                    questionNotes: {},
+                    uploadedDocuments: [],
+                    isGodMode: true
+                };
+                showGodModeDashboard();
+            } else if (password === 'password' && users[email]) {
+                currentUser = users[email];
+                
+                // Load any saved user data
+                loadUserData();
+                
+                // Check if user has any data populated
+                const hasData = Object.keys(currentUser.questionAnswers || {}).length > 0;
+                
+                if (hasData) {
+                    // Show choice between uploading more docs or continuing to dashboard
+                    showLoginChoicePage();
+                } else {
+                    showDocumentUploadPage();
+                }
+            } else {
+                alert('Invalid email or password. Please try again.');
+            }
+             
+             // TODO: Replace with real authentication API call
+             // Example API call structure:
+             // fetch('/api/auth/login', {
+             //     method: 'POST',
+             //     headers: { 'Content-Type': 'application/json' },
+             //     body: JSON.stringify({ email, password })
+             // })
+             // .then(response => response.json())
+             // .then(data => {
+             //     if (data.success) {
+             //         currentUser = data.user;
+             //         showClientDashboard();
+             //     } else {
+             //         alert('Invalid credentials');
+             //     }
+             // })
+             // .catch(error => {
+             //     alert('Login failed. Please try again.');
+             // });
+         }
+
+        function showGodModeDashboard() {
+            // Hide all other pages
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('login-choice-page').classList.add('hidden');
+            document.getElementById('document-upload-page').classList.add('hidden');
+            document.getElementById('client-dashboard').classList.remove('hidden');
+            
+            // Update dashboard with god mode data
+            document.getElementById('client-name').textContent = currentUser.name;
+            document.getElementById('client-company').textContent = currentUser.company;
+            document.getElementById('welcome-message').textContent = `Welcome to God Mode, ${currentUser.name}! 👑`;
+            document.getElementById('client-level').textContent = `Level ${currentUser.level}`;
+            document.getElementById('overall-score').textContent = '999';
+            document.getElementById('total-points').textContent = currentUser.totalXP;
+            document.getElementById('achievements').textContent = `${currentUser.achievements}/3`;
+            
+            // Update Claims Lag Time for god mode (documents uploaded = 7 days)
+            document.getElementById('claims-lag-time').textContent = '7 days';
+            
+            // Update Pending Solutions for god mode (documents uploaded = 6)
+            document.getElementById('pending-solutions').textContent = '6';
+            
+            // Update level progress for god mode
+            document.getElementById('level-progress').style.width = '100%';
+            document.getElementById('current-level-xp').textContent = currentUser.totalXP;
+            document.getElementById('xp-to-next').textContent = 'MAX LEVEL';
+            
+            // Update score label
+            document.getElementById('score-label').textContent = 'GOD MODE';
+            document.getElementById('score-label').style.color = '#FFD700'; // Gold color
+            
+            // Keep "Last updated" text black
+            const lastUpdatedElement = document.querySelector('#score-label').nextElementSibling;
+            if (lastUpdatedElement && lastUpdatedElement.textContent.includes('Last updated')) {
+                lastUpdatedElement.style.color = '#000000'; // Black
+            }
+            
+            // Show all clients data
+            populateAllClientsData();
+            
+            // Populate category breakdown with aggregated data
+            populateAllClientsCategoryBreakdown();
+            
+            // Populate safety categories with all clients data
+            populateAllClientsSafetyCategories();
+        }
+
+        function showClientDashboard() {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('login-choice-page').classList.add('hidden');
+            document.getElementById('document-upload-page').classList.add('hidden');
+            document.getElementById('client-dashboard').classList.remove('hidden');
+             
+             // For demo purposes, use local data
+             // TODO: Replace with loadUserData() when backend is implemented
+            
+                         // Calculate scores based on completed questions
+             const totalQuestions = 50;
+             const completedQuestions = Object.values(currentUser.questionAnswers || {}).filter(answer => answer === 'yes' || answer === 'no').length;
+            const totalPossiblePoints = 1350; // Sum of all question points
+            const earnedPoints = calculateEarnedPoints();
+            const overallScore = Math.round((earnedPoints / totalPossiblePoints) * 100);
+            
+            // Calculate level progress
+            const levelProgress = calculateLevelProgress();
+            
+            // Update dashboard with user data
+            document.getElementById('client-name').textContent = currentUser.name;
+            document.getElementById('client-company').textContent = currentUser.company;
+            document.getElementById('welcome-message').textContent = `Welcome back, ${currentUser.name.split(' ')[0]}! 👋`;
+            document.getElementById('client-level').textContent = `Level ${currentUser.level}`;
+            
+            // Update level title based on level
+            const levelTitles = {
+                1: 'Safety Rookie',
+                2: 'Safety Learner', 
+                3: 'Safety Apprentice',
+                4: 'Safety Specialist',
+                5: 'Safety Expert',
+                6: 'Safety Professional',
+                7: 'Safety Master',
+                8: 'Safety Champion',
+                9: 'Safety Legend',
+                10: 'Safety Hero'
+            };
+            const levelTitle = levelTitles[currentUser.level] || 'Safety Champion';
+            const levelTitleElement = document.querySelector('#client-level').nextElementSibling;
+            if (levelTitleElement && levelTitleElement.classList.contains('text-sm')) {
+                levelTitleElement.textContent = levelTitle;
+            }
+            document.getElementById('overall-score').textContent = overallScore;
+            document.getElementById('total-points').textContent = earnedPoints;
+            document.getElementById('achievements').textContent = `${currentUser.achievements}/3`;
+            
+            // Update level progress
+            document.getElementById('level-progress').style.width = `${levelProgress.percentage}%`;
+            document.getElementById('current-level-xp').textContent = levelProgress.currentXP;
+            document.getElementById('xp-to-next').textContent = `${levelProgress.nextLevelXP - levelProgress.currentXP} XP to go`;
+            
+            // Update progress bar percentage display
+            const progressBar = document.getElementById('level-progress');
+            const percentageSpan = progressBar.querySelector('span');
+            if (percentageSpan) {
+                percentageSpan.textContent = `${Math.round(levelProgress.percentage)}%`;
+            }
+            
+            document.getElementById('questions-completed').textContent = `${completedQuestions}/${totalQuestions}`;
+            document.getElementById('completion-rate').textContent = `${Math.round((completedQuestions / totalQuestions) * 100)}%`;
+
+            // Calculate and update Claims Lag Time
+            const claimsLagTime = calculateClaimsLagTime();
+            if (claimsLagTime === null) {
+                document.getElementById('claims-lag-time').textContent = 'Upload documents';
+            } else {
+                document.getElementById('claims-lag-time').textContent = `${claimsLagTime} days`;
+            }
+
+            // Calculate and update Pending Solutions
+            const pendingSolutions = calculatePendingSolutions();
+            if (pendingSolutions === null) {
+                document.getElementById('pending-solutions').textContent = 'Upload documents';
+            } else {
+                document.getElementById('pending-solutions').textContent = `${pendingSolutions}`;
+            }
+
+            // Update score label and colors
+            let label = 'Needs Improvement';
+            let labelColor = '#dc2626'; // red-600
+            
+            if (overallScore >= 90) {
+                label = 'Excellent';
+                labelColor = '#16a34a'; // green-600
+            } else if (overallScore >= 75) {
+                label = 'Good';
+                labelColor = '#00C57B'; // custom green
+            } else if (overallScore >= 60) {
+                label = 'Fair';
+                labelColor = '#ca8a04'; // yellow-600
+            }
+            
+            document.getElementById('score-label').textContent = label;
+            document.getElementById('score-label').style.color = labelColor;
+            
+            // Keep "Last updated" text black
+            const lastUpdatedElement = document.querySelector('#score-label').nextElementSibling;
+            if (lastUpdatedElement && lastUpdatedElement.textContent.includes('Last updated')) {
+                lastUpdatedElement.style.color = '#000000'; // Black
+            }
+
+            // Populate category breakdown
+            populateCategoryBreakdown();
+            
+            // Populate safety categories
+            populateSafetyCategories();
+            
+            // Populate missed opportunities
+            populateMissedOpportunities();
+        }
+
+        function populateAllClientsData() {
+            // Mock data for all clients - in real app, this would come from API
+            const allClientsData = {
+                'john@acme.com': {
+                    name: 'John Smith',
+                    company: 'ACME Construction',
+                    score: 85,
+                    completed: 21,
+                    total: 44
+                },
+                'sarah@xyz.com': {
+                    name: 'Sarah Johnson', 
+                    company: 'XYZ Manufacturing',
+                    score: 72,
+                    completed: 18,
+                    total: 44
+                },
+                'mike@buildcorp.com': {
+                    name: 'Mike Wilson',
+                    company: 'BuildCorp Industries',
+                    score: 91,
+                    completed: 35,
+                    total: 44
+                },
+                'lisa@safecom.com': {
+                    name: 'Lisa Davis',
+                    company: 'SafeCom Solutions',
+                    score: 68,
+                    completed: 15,
+                    total: 44
+                }
+            };
+            
+            // Update quick stats with aggregated data
+            const totalClients = Object.keys(allClientsData).length;
+            const avgScore = Math.round(Object.values(allClientsData).reduce((sum, client) => sum + client.score, 0) / totalClients);
+            const totalCompleted = Object.values(allClientsData).reduce((sum, client) => sum + client.completed, 0);
+            const totalQuestions = Object.values(allClientsData).reduce((sum, client) => sum + client.total, 0);
+            
+            document.getElementById('questions-completed').textContent = `${totalCompleted}/${totalQuestions}`;
+            document.getElementById('completion-rate').textContent = `${Math.round((totalCompleted / totalQuestions) * 100)}%`;
+            
+            // All clients have documents uploaded, so show 7 days
+            document.getElementById('claims-lag-time').textContent = '7 days';
+            
+            // All clients have documents uploaded, so show 6 pending solutions
+            document.getElementById('pending-solutions').textContent = '6';
+        }
+
+        function populateAllClientsCategoryBreakdown() {
+            const categoryBreakdown = document.getElementById('category-breakdown');
+            categoryBreakdown.innerHTML = '';
+            
+            // Mock aggregated category data
+            const categories = [
+                { name: 'Safety Management', score: 88, clients: 4 },
+                { name: 'Training & Education', score: 75, clients: 4 },
+                { name: 'Equipment & Maintenance', score: 82, clients: 4 },
+                { name: 'Incident Management', score: 69, clients: 3 },
+                { name: 'Compliance & Documentation', score: 91, clients: 4 }
+            ];
+            
+            categories.forEach(category => {
+                const categoryElement = document.createElement('div');
+                categoryElement.className = 'flex items-center justify-between p-3 bg-gray-50 rounded-lg';
+                categoryElement.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <div class="w-3 h-3 rounded-full ${category.score >= 80 ? 'bg-green-500' : category.score >= 60 ? 'bg-yellow-500' : 'bg-red-500'}"></div>
+                        <span class="text-sm font-medium text-gray-900">${category.name}</span>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-sm font-semibold text-gray-900">${category.score}%</div>
+                        <div class="text-xs text-gray-600">${category.clients} clients</div>
+                    </div>
+                `;
+                categoryBreakdown.appendChild(categoryElement);
+            });
+        }
+
+        function populateAllClientsSafetyCategories() {
+            const safetyCategories = document.getElementById('safety-categories');
+            safetyCategories.innerHTML = '';
+            
+            // Mock data showing all clients' progress
+            const allClientsCategories = [
+                {
+                    title: 'Safety Management',
+                    questions: [
+                        { id: 1, text: 'Designated full time safety director?', clients: ['john@acme.com', 'mike@buildcorp.com'] },
+                        { id: 2, text: 'Do you have a designated safety committee?', clients: ['john@acme.com', 'sarah@xyz.com', 'mike@buildcorp.com'] }
+                    ]
+                },
+                {
+                    title: 'Training & Education', 
+                    questions: [
+                        { id: 15, text: 'Safety training program in place for employees?', clients: ['john@acme.com', 'mike@buildcorp.com', 'lisa@safecom.com'] },
+                        { id: 16, text: 'Safety meetings held for all employees?', clients: ['sarah@xyz.com', 'mike@buildcorp.com'] }
+                    ]
+                }
+            ];
+            
+            allClientsCategories.forEach(category => {
+                const categoryElement = document.createElement('div');
+                categoryElement.className = 'mb-6';
+                categoryElement.innerHTML = `
+                    <div class="category-header flex items-center justify-between p-4 bg-gray-100 rounded-lg cursor-pointer" onclick="toggleCategory('${category.title.replace(/\s+/g, '_')}')">
+                        <h4 class="font-semibold text-gray-900">${category.title}</h4>
+                        <svg id="icon-${category.title.replace(/\s+/g, '_')}" class="h-5 w-5 text-gray-600 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </div>
+                    <div id="content-${category.title.replace(/\s+/g, '_')}" class="category-content mt-4 space-y-3">
+                        ${category.questions.map(question => `
+                            <div class="p-3 bg-white border border-gray-200 rounded-lg">
+                                <div class="flex items-center justify-between mb-2">
+                                    <p class="text-sm font-medium text-gray-900">${question.text}</p>
+                                    <span class="text-xs text-gray-600">${question.clients.length} clients</span>
+                                </div>
+                                <div class="flex flex-wrap gap-1">
+                                    ${question.clients.map(client => `
+                                        <span class="px-2 py-1 text-xs bg-green-100 text-green-800 rounded-full">${client.split('@')[0]}</span>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                safetyCategories.appendChild(categoryElement);
+            });
+        }
+
+        function populateCategoryBreakdown() {
+            const breakdownContainer = document.getElementById('category-breakdown');
+            breakdownContainer.innerHTML = '';
+            
+            const colors = ['red', 'green', 'purple', 'orange', 'blue', 'indigo', 'pink', 'yellow', 'teal', 'cyan'];
+            let colorIndex = 0;
+            
+                         Object.entries(safetyCriteria).forEach(([key, category]) => {
+                 const completedInCategory = category.questions.filter(q => getQuestionAnswer(q.id) === 'yes' || getQuestionAnswer(q.id) === 'no').length;
+                 const categoryPoints = category.questions.filter(q => getQuestionAnswer(q.id) === 'yes')
+                     .reduce((sum, q) => sum + q.points, 0);
+                const totalCategoryPoints = category.questions.reduce((sum, q) => sum + q.points, 0);
+                const categoryScore = Math.round((categoryPoints / totalCategoryPoints) * 100);
+                const color = colors[colorIndex % colors.length];
+                colorIndex++;
+                
+                const categoryElement = document.createElement('div');
+                categoryElement.className = 'flex items-center justify-between p-3 bg-gray-50 rounded-lg';
+                categoryElement.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <div class="w-3 h-3 rounded-full bg-${color}-500"></div>
+                        <span class="font-medium text-gray-900">${category.title}</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-24 bg-gray-200 rounded-full h-2">
+                            <div class="bg-${color}-500 h-2 rounded-full" style="width: ${categoryScore}%"></div>
+                        </div>
+                        <span class="font-semibold text-${color}-600">${categoryScore}</span>
+                    </div>
+                `;
+                breakdownContainer.appendChild(categoryElement);
+            });
+        }
+
+        function populateSafetyCategories() {
+            const categoriesList = document.getElementById('categories-list');
+            const categoriesSummary = document.getElementById('categories-summary');
+            const categoriesProgress = document.getElementById('categories-progress');
+            
+            categoriesList.innerHTML = '';
+            
+            let totalCompleted = 0;
+            let totalQuestions = 0;
+            
+            Object.entries(safetyCriteria).forEach(([key, category]) => {
+                const categoryElement = document.createElement('div');
+                categoryElement.className = 'border border-gray-200 rounded-lg overflow-hidden';
+                
+                                 const completedInCategory = category.questions.filter(q => getQuestionAnswer(q.id) === 'yes' || getQuestionAnswer(q.id) === 'no').length;
+                 const categoryPoints = category.questions.filter(q => getQuestionAnswer(q.id) === 'yes')
+                     .reduce((sum, q) => sum + q.points, 0);
+                const totalCategoryPoints = category.questions.reduce((sum, q) => sum + q.points, 0);
+                const categoryScore = Math.round((categoryPoints / totalCategoryPoints) * 100);
+                
+                totalCompleted += completedInCategory;
+                totalQuestions += category.questions.length;
+                
+                categoryElement.innerHTML = `
+                    <div class="bg-gray-50 px-4 py-3 border-b border-gray-200 cursor-pointer hover:bg-gray-100 transition-colors category-header" onclick="toggleCategory('${key}')">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <svg class="h-5 w-5 text-gray-500 transition-transform duration-200" id="icon-${key}" style="transform: rotate(-90deg);">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                                <h4 class="font-semibold text-gray-900">${category.title}</h4>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-sm text-gray-600">${completedInCategory}/${category.questions.length}</span>
+                                <div class="w-16 bg-gray-200 rounded-full h-2">
+                                    <div class="h-2 rounded-full" style="width: ${categoryScore}%; background-color: #00C57B;"></div>
+                                </div>
+                                <span class="text-sm font-medium text-gray-900">${categoryScore}%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 space-y-3 category-content" id="content-${key}" style="display: none;">
+                                                 ${category.questions.map(question => {
+                             const answer = getQuestionAnswer(question.id);
+                             const isCompleted = answer === 'yes' || answer === 'no';
+                             const impactColor = question.impact === 'critical' ? 'red' : question.impact === 'high' ? 'orange' : 'yellow';
+                             return `
+                                 <div class="flex items-start space-x-3 p-3 rounded-lg ${isCompleted ? 'bg-green-50 border border-green-200' : 'bg-white border border-gray-200'}">
+                                                                         <div class="mt-1">
+                                         <div class="flex items-center space-x-4">
+                                             <label class="flex items-center space-x-2">
+                                                 <input type="radio" name="question-${question.id}" value="yes" ${getQuestionAnswer(question.id) === 'yes' ? 'checked' : ''} onchange="updateQuestionAnswer(${question.id}, 'yes')" style="color: #00C57B; accent-color: #00C57B;">
+                                                 <span class="text-sm font-medium text-green-700">Yes</span>
+                                             </label>
+                                             <label class="flex items-center space-x-2">
+                                                 <input type="radio" name="question-${question.id}" value="no" ${getQuestionAnswer(question.id) === 'no' ? 'checked' : ''} onchange="updateQuestionAnswer(${question.id}, 'no')" style="color: #00C57B; accent-color: #00C57B;">
+                                                 <span class="text-sm font-medium text-red-700">No</span>
+                                             </label>
+                                             <label class="flex items-center space-x-2">
+                                                 <input type="radio" name="question-${question.id}" value="na" ${getQuestionAnswer(question.id) === 'na' ? 'checked' : ''} onchange="updateQuestionAnswer(${question.id}, 'na')" style="color: #00C57B; accent-color: #00C57B;">
+                                                 <span class="text-sm font-medium text-gray-700">N/A</span>
+                                             </label>
+                                         </div>
+                                     </div>
+                        <div class="flex-1">
+                                         <p class="text-sm ${answer === 'yes' ? 'text-green-700' : answer === 'no' ? 'text-red-700' : answer === 'na' ? 'text-gray-500' : 'text-gray-900'}">${question.text}</p>
+                                         <div class="flex items-center space-x-4 mt-2">
+                                             <span class="text-xs px-2 py-1 rounded-full border ${impactColor === 'red' ? 'text-red-600 bg-red-50 border-red-200' : impactColor === 'orange' ? 'text-orange-600 bg-orange-50 border-orange-200' : 'text-yellow-600 bg-yellow-50 border-yellow-200'}">${question.impact.charAt(0).toUpperCase() + question.impact.slice(1)} impact</span>
+                                <div class="flex items-center space-x-1">
+                                    <svg class="h-4 w-4 text-yellow-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                                 <span class="text-sm font-medium text-gray-900">${question.points}</span>
+                                </div>
+                            </div>
+                                         <div class="mt-3">
+                                             <textarea 
+                                                 placeholder="Enter notes about your answer..." 
+                                                 class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 resize-none" style="focus:ring-color: #00C57B; focus:border-color: #00C57B;" 
+                                                 rows="2"
+                                                 onchange="saveQuestionNotes(${question.id}, this.value)"
+                                             >${getQuestionNotes(question.id)}</textarea>
+                                         </div>
+                        </div>
+                    </div>
+                `;
+                        }).join('')}
+                    </div>
+                `;
+                categoriesList.appendChild(categoryElement);
+            });
+            
+            // Update summary
+            const completionRate = Math.round((totalCompleted / totalQuestions) * 100);
+            categoriesSummary.textContent = `${totalCompleted}/${totalQuestions}`;
+            categoriesProgress.style.width = `${completionRate}%`;
+        }
+
+        function toggleCategory(categoryKey) {
+            const content = document.getElementById(`content-${categoryKey}`);
+            const icon = document.getElementById(`icon-${categoryKey}`);
+            
+            if (content.style.display === 'none') {
+                content.style.display = 'block';
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                content.style.display = 'none';
+                icon.style.transform = 'rotate(-90deg)';
+            }
+        }
+
+        function populateMissedOpportunities() {
+            const missedPointsList = document.getElementById('missed-points-list');
+            const missedPointsTotal = document.getElementById('missed-points-total');
+            missedPointsList.innerHTML = '';
+            
+                         const missedQuestions = getAllQuestions().filter(q => getQuestionAnswer(q.id) !== 'yes' && getQuestionAnswer(q.id) !== 'no');
+            if (missedQuestions.length > 0) {
+                const totalMissedPoints = missedQuestions.reduce((sum, q) => sum + q.points, 0);
+                missedPointsTotal.textContent = `${totalMissedPoints} points`;
+                
+                // Group missed questions by category
+                const missedByCategory = {};
+                missedQuestions.forEach(question => {
+                    const category = getQuestionCategory(question.id);
+                    if (!missedByCategory[category]) {
+                        missedByCategory[category] = [];
+                    }
+                    missedByCategory[category].push(question);
+                });
+                
+                Object.entries(missedByCategory).forEach(([category, questions]) => {
+                    const categoryPoints = questions.reduce((sum, q) => sum + q.points, 0);
+                    const opportunityElement = document.createElement('div');
+                    opportunityElement.className = 'p-4 border border-orange-200 rounded-lg bg-orange-50 hover:bg-orange-100 transition-colors duration-200';
+                    opportunityElement.innerHTML = `
+                        <div class="flex items-start space-x-3">
+                            <div class="mt-1 p-1 rounded-full bg-orange-100">
+                                <svg class="h-5 w-5 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <h4 class="font-medium text-orange-900">${category}</h4>
+                                    <div class="flex items-center space-x-1">
+                                        <svg class="h-4 w-4 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                                        </svg>
+                                        <span class="text-sm font-semibold text-orange-900">${categoryPoints}</span>
+                                    </div>
+                                </div>
+                                <p class="text-sm mt-1 text-orange-800">${questions.length} questions remaining</p>
+                                <div class="flex items-center space-x-4 mt-3">
+                                    <span class="text-xs px-2 py-1 rounded-full border border-orange-300 text-orange-700 bg-orange-100">Safety Category</span>
+                                    <span class="text-xs text-orange-700 font-medium">Complete for points</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    missedPointsList.appendChild(opportunityElement);
+                });
+            } else {
+                missedPointsTotal.textContent = '0 points';
+                const noOpportunitiesElement = document.createElement('div');
+                noOpportunitiesElement.className = 'text-center py-8 text-gray-500';
+                noOpportunitiesElement.innerHTML = `
+                    <svg class="h-12 w-12 mx-auto text-green-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <p class="text-lg font-medium">Excellent!</p>
+                    <p class="text-sm">All safety criteria completed!</p>
+                `;
+                missedPointsList.appendChild(noOpportunitiesElement);
+            }
+        }
+
+                 function calculateEarnedPoints() {
+             let totalPoints = 0;
+             if (currentUser.questionAnswers) {
+                 Object.entries(currentUser.questionAnswers).forEach(([questionId, answer]) => {
+                     if (answer === 'yes') {
+                         const question = getQuestionById(parseInt(questionId));
+                         if (question) {
+                             totalPoints += question.points;
+                         }
+                     }
+                 });
+             }
+             return totalPoints;
+         }
+
+        function calculateLevelProgress() {
+            const currentLevel = currentUser.level;
+            const totalXP = currentUser.totalXP;
+            
+            // Calculate XP required for current level and next level
+            const currentLevelXP = (currentLevel - 1) * 500; // Each level requires 500 XP
+            const nextLevelXP = currentLevel * 500;
+            
+            // Calculate current XP within this level
+            const currentXPInLevel = totalXP - currentLevelXP;
+            const xpNeededForNextLevel = nextLevelXP - currentLevelXP;
+            
+            // Calculate percentage progress
+            const percentage = Math.min(100, Math.round((currentXPInLevel / xpNeededForNextLevel) * 100));
+            
+            return {
+                currentXP: currentXPInLevel,
+                nextLevelXP: xpNeededForNextLevel,
+                percentage: percentage
+            };
+        }
+
+        function calculateClaimsLagTime() {
+            // Only calculate claims lag time if documents have been uploaded
+            if (!currentUser.uploadedDocuments || currentUser.uploadedDocuments.length === 0) {
+                return null; // No documents uploaded yet
+            }
+            
+            // Return 7 days after document upload
+            return 7;
+        }
+
+        function calculatePendingSolutions() {
+            // Only calculate pending solutions if documents have been uploaded
+            if (!currentUser.uploadedDocuments || currentUser.uploadedDocuments.length === 0) {
+                return null; // No documents uploaded yet
+            }
+            
+            // Return 6 pending solutions after document upload
+            return 6;
+        }
+
+        function getAllQuestions() {
+            const allQuestions = [];
+            Object.values(safetyCriteria).forEach(category => {
+                allQuestions.push(...category.questions);
+            });
+            return allQuestions;
+        }
+
+        function getQuestionById(questionId) {
+            return getAllQuestions().find(q => q.id === questionId);
+        }
+
+        function getQuestionCategory(questionId) {
+            for (const [key, category] of Object.entries(safetyCriteria)) {
+                if (category.questions.find(q => q.id === questionId)) {
+                    return category.title;
+                }
+            }
+            return 'Unknown';
+        }
+
+        function toggleQuestion(questionId) {
+            const index = currentUser.completedQuestions.indexOf(questionId);
+            if (index > -1) {
+                currentUser.completedQuestions.splice(index, 1);
+            } else {
+                currentUser.completedQuestions.push(questionId);
+            }
+                showClientDashboard(); // Refresh the dashboard
+            }
+
+                 function saveQuestionNotes(questionId, notes) {
+             if (!currentUser.questionNotes) {
+                 currentUser.questionNotes = {};
+             }
+             currentUser.questionNotes[questionId] = notes;
+             
+             // Auto-save to backend
+             saveUserData();
+         }
+         
+         function getQuestionNotes(questionId) {
+             if (!currentUser.questionNotes) {
+                 currentUser.questionNotes = {};
+             }
+             return currentUser.questionNotes[questionId] || '';
+         }
+         
+                 function updateQuestionAnswer(questionId, answer) {
+            if (!currentUser.questionAnswers) {
+                currentUser.questionAnswers = {};
+            }
+            
+            // Store original answer for change tracking
+            const originalAnswer = currentUser.questionAnswers[questionId];
+            currentUser.questionAnswers[questionId] = answer;
+            
+            // Track if this is a manual change (not from document extraction)
+            if (originalAnswer !== answer) {
+                showFloatingSaveButton();
+            }
+            
+            // Update completion status based on answer
+            const index = currentUser.completedQuestions.indexOf(questionId);
+            if (answer === 'yes' || answer === 'no') {
+                if (index === -1) {
+                    currentUser.completedQuestions.push(questionId);
+                }
+            } else if (answer === 'na') {
+                if (index > -1) {
+                    currentUser.completedQuestions.splice(index, 1);
+                }
+            }
+            
+            showClientDashboard(); // Refresh the dashboard
+        }
+         
+         function getQuestionAnswer(questionId) {
+             if (!currentUser.questionAnswers) {
+                 currentUser.questionAnswers = {};
+             }
+             return currentUser.questionAnswers[questionId] || '';
+         }
+         
+                 // Floating Save Button Functions
+        function showFloatingSaveButton() {
+            const saveBtn = document.getElementById('floating-save-btn');
+            if (saveBtn) {
+                saveBtn.classList.add('show');
+            }
+        }
+        
+        function hideFloatingSaveButton() {
+            const saveBtn = document.getElementById('floating-save-btn');
+            if (saveBtn) {
+                saveBtn.classList.remove('show');
+            }
+        }
+        
+        function saveAllChanges() {
+            // Save user data
+            saveUserData();
+            
+            // Hide the floating save button
+            hideFloatingSaveButton();
+            
+            // Show success notification
+            showNotification('Changes saved successfully!', 'success');
+        }
+        
+        // Data persistence functions
+        function saveUserData() {
+             // For demo purposes, update local user data
+             if (currentUser && currentUser.email) {
+                 users[currentUser.email] = { ...currentUser };
+                 console.log('Data saved locally for demo purposes');
+             }
+             
+             // TODO: Implement API call to save user data
+             // This should save the current user's data to your backend
+             
+             // Example API call structure:
+             // fetch('/api/users/' + currentUser.id + '/data', {
+             //     method: 'PUT',
+             //     headers: { 
+             //         'Content-Type': 'application/json',
+             //         'Authorization': 'Bearer ' + getAuthToken()
+             //     },
+             //     body: JSON.stringify({
+             //         questionAnswers: currentUser.questionAnswers,
+             //         questionNotes: currentUser.questionNotes,
+             //         totalXP: currentUser.totalXP,
+             //         level: currentUser.level,
+             //         achievements: currentUser.achievements
+             //     })
+             // })
+             // .then(response => response.json())
+             // .then(data => {
+             //     console.log('Data saved successfully');
+             // })
+             // .catch(error => {
+             //     console.error('Failed to save data:', error);
+             // });
+         }
+         
+         function loadUserData() {
+             // For demo purposes, data is already loaded from users object
+             // In production, this would make an API call to load user data
+             
+             if (currentUser && currentUser.email && users[currentUser.email]) {
+                 // Ensure all data fields are properly initialized
+                 const savedUser = users[currentUser.email];
+                 currentUser.questionAnswers = savedUser.questionAnswers || {};
+                 currentUser.questionNotes = savedUser.questionNotes || {};
+                 currentUser.totalXP = savedUser.totalXP || 0;
+                 currentUser.level = savedUser.level || 1;
+                 currentUser.achievements = savedUser.achievements || 0;
+                 currentUser.completedQuestions = savedUser.completedQuestions || [];
+                 
+                 console.log('User data loaded successfully');
+             }
+             
+             // TODO: Implement API call to load user data from backend
+             // Example API call structure:
+             // fetch('/api/users/' + currentUser.id + '/data', {
+             //     headers: { 
+             //         'Authorization': 'Bearer ' + getAuthToken()
+             //     }
+             // })
+             // .then(response => response.json())
+             // .then(data => {
+             //     currentUser.questionAnswers = data.questionAnswers || {};
+             //     currentUser.questionNotes = data.questionNotes || {};
+             //     currentUser.totalXP = data.totalXP || 0;
+             //     currentUser.level = data.level || 1;
+             //     currentUser.achievements = data.achievements || 0;
+             //     showClientDashboard();
+             // })
+             // .catch(error => {
+             //     console.error('Failed to load data:', error);
+             // });
+         }
+         
+         function getAuthToken() {
+             // TODO: Implement token retrieval from your authentication system
+             // This could be from localStorage, sessionStorage, or a secure cookie
+             return localStorage.getItem('authToken') || '';
+        }
+
+        function logout() {
+             // Save user data before logging out
+             if (currentUser) {
+                 saveUserData();
+                 console.log('User data saved before logout');
+             }
+             
+             // TODO: Implement proper logout with backend
+             // This should invalidate the session on the backend
+             
+             // Example API call structure:
+             // fetch('/api/auth/logout', {
+             //     method: 'POST',
+             //     headers: { 
+             //         'Authorization': 'Bearer ' + getAuthToken()
+             //     }
+             // })
+             // .then(() => {
+             //     localStorage.removeItem('authToken');
+             //     currentUser = null;
+             //     document.getElementById('client-dashboard').classList.add('hidden');
+             //     document.getElementById('login-screen').classList.remove('hidden');
+             //     document.getElementById('login-form').reset();
+             // })
+             // .catch(error => {
+             //     console.error('Logout failed:', error);
+             // });
+             
+             // Placeholder for development
+            currentUser = null;
+            document.getElementById('client-dashboard').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+            document.getElementById('login-form').reset();
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,156 @@
+{
+  "acme_manufacturing_corporation": {
+    "client_id": "acme_manufacturing_corporation",
+    "insured_name": "Acme Manufacturing Corporation",
+    "company_name": "Acme Manufacturing Corporation",
+    "created_date": "2025-08-26T21:47:45.500735",
+    "last_updated": "2025-08-26T21:47:45.508358",
+    "document_count": 1,
+    "scorecard_count": 1,
+    "total_score": 0,
+    "risk_level": "N/A",
+    "documents": [
+      {
+        "document_id": "doc_20250826_214745",
+        "filename": "acme_safety_policy.txt",
+        "document_type": "Safety Document",
+        "upload_date": "2025-08-26T21:47:45.505204",
+        "company_name": "Acme Manufacturing Corporation",
+        "client_name": "Acme Manufacturing Corporation",
+        "confidence_score": 0.7,
+        "categories_found": 0,
+        "total_categories": 0,
+        "file_path": "demo_client_data\\acme_manufacturing_corporation\\documents\\20250826_214745_acme_safety_policy.txt",
+        "analysis_results": {
+          "filename": "acme_safety_policy.txt",
+          "document_type": "Safety Document",
+          "company_name": "Acme Manufacturing Corporation",
+          "client_name": "Acme Manufacturing Corporation",
+          "confidence_score": 0.7,
+          "categories_found": 0,
+          "total_categories": 0,
+          "raw_text": "ACORD FORM 125 - SUPPLEMENTAL INFORMATION\nCompany Name: Acme Manufacturing Corporation\nInsured's Name: Acme Manufacturing Corp\nPolicy Number: ACME-2024-001\n\nSAFETY MANAGEMENT INFORMATION:\nOur company maintains a comprehensive safety program that includes:\n- Hazard reporting system that is actively used by employees\n- Corrective actions are documented and completed for reported hazards\n- Supervisors respond to hazards within 24 hours\n- Management supports employees who report unsafe acts/conditions\n- Employees readily self-identify and correct hazards in their work areas\n\nRISK ASSESSMENT: LOW\nOVERALL SAFETY SCORE: 85%",
+          "extracted_data": {
+            "company_name": "Acme Manufacturing Corporation",
+            "client_name": "Acme Manufacturing Corporation",
+            "document_type": "Safety Document",
+            "confidence_score": 0.7,
+            "extraction_date": "2025-08-26T21:47:45.498733",
+            "categories": {}
+          }
+        }
+      }
+    ],
+    "scorecards": [
+      {
+        "scorecard_id": "scorecard_20250826_214745",
+        "created_date": "2025-08-26T21:47:45.508358",
+        "assessor": "Document Processing Tool",
+        "overall_score": 0,
+        "completion_percentage": 0,
+        "risk_level": "N/A",
+        "categories_completed": 0,
+        "questions_answered": 0,
+        "scorecard_data": {
+          "metadata": {
+            "created_date": "2025-08-26T21:47:45.505670",
+            "version": "1.0",
+            "total_categories": 0,
+            "total_questions": 0,
+            "max_possible_score": 0
+          },
+          "company_info": {
+            "name": "Acme Manufacturing Corporation",
+            "client_name": "Acme Manufacturing Corporation",
+            "assessment_date": "2025-08-26",
+            "assessor": "Document Processing Tool"
+          },
+          "categories": {},
+          "summary": {
+            "total_score": 0,
+            "completion_percentage": 0,
+            "risk_level": "N/A",
+            "recommendations": []
+          }
+        }
+      }
+    ]
+  },
+  "xyz_industries_llc": {
+    "client_id": "xyz_industries_llc",
+    "insured_name": "XYZ Industries LLC",
+    "company_name": "XYZ Industries",
+    "created_date": "2025-08-26T21:47:45.531239",
+    "last_updated": "2025-08-26T21:47:45.544688",
+    "document_count": 1,
+    "scorecard_count": 1,
+    "total_score": 0,
+    "risk_level": "N/A",
+    "documents": [
+      {
+        "document_id": "doc_20250826_214745",
+        "filename": "xyz_safety_assessment.txt",
+        "document_type": "Safety Document",
+        "upload_date": "2025-08-26T21:47:45.538394",
+        "company_name": "XYZ Industries",
+        "client_name": "XYZ Industries LLC",
+        "confidence_score": 0.6,
+        "categories_found": 0,
+        "total_categories": 0,
+        "file_path": "demo_client_data\\xyz_industries_llc\\documents\\20250826_214745_xyz_safety_assessment.txt",
+        "analysis_results": {
+          "filename": "xyz_safety_assessment.txt",
+          "document_type": "Safety Document",
+          "company_name": "XYZ Industries",
+          "client_name": "XYZ Industries LLC",
+          "confidence_score": 0.6,
+          "categories_found": 0,
+          "total_categories": 0,
+          "raw_text": "SAFETY ASSESSMENT REPORT\nClient Name: XYZ Industries LLC\nCompany Name: XYZ Industries\nAssessment Date: 2024-08-26\n\nSAFETY PROGRAMS:\n- Machine guarding program meets OSHA standards\n- All PIT operators properly trained and evaluated\n- Daily pre-use inspections conducted on PITs\n- PIT incident reports completed and reviewed\n- Annual maintenance performed by certified technicians\n\nPPE AND TRAINING:\n- PPE hazard assessment completed for all tasks\n- PPE provided at no cost with enforcement\n- Employees trained on PPE use and care\n- Annual PPE fit and effectiveness review\n- Comfort options offered to encourage compliance",
+          "extracted_data": {
+            "company_name": "XYZ Industries",
+            "client_name": "XYZ Industries LLC",
+            "document_type": "Safety Document",
+            "confidence_score": 0.6,
+            "extraction_date": "2025-08-26T21:47:45.529242",
+            "categories": {}
+          }
+        }
+      }
+    ],
+    "scorecards": [
+      {
+        "scorecard_id": "scorecard_20250826_214745",
+        "created_date": "2025-08-26T21:47:45.540388",
+        "assessor": "Document Processing Tool",
+        "overall_score": 0,
+        "completion_percentage": 0,
+        "risk_level": "N/A",
+        "categories_completed": 0,
+        "questions_answered": 0,
+        "scorecard_data": {
+          "metadata": {
+            "created_date": "2025-08-26T21:47:45.540388",
+            "version": "1.0",
+            "total_categories": 0,
+            "total_questions": 0,
+            "max_possible_score": 0
+          },
+          "company_info": {
+            "name": "XYZ Industries",
+            "client_name": "XYZ Industries LLC",
+            "assessment_date": "2025-08-26",
+            "assessor": "Document Processing Tool"
+          },
+          "categories": {},
+          "summary": {
+            "total_score": 0,
+            "completion_percentage": 0,
+            "risk_level": "N/A",
+            "recommendations": []
+          }
+        }
+      }
+    ]
+  }
+}

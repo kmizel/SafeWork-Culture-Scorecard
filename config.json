@@ -1,0 +1,90 @@
+{
+  "extraction": {
+    "min_confidence": 0.7,
+    "max_text_length": 10000,
+    "supported_formats": [".pdf", ".docx", ".doc", ".txt", ".jpg", ".jpeg", ".png", ".xlsx", ".csv"]
+  },
+  "ai_models": {
+    "use_spacy": false,
+    "use_transformers": false,
+    "model_name": "en_core_web_sm"
+  },
+  "output": {
+    "format": "json",
+    "include_raw_text": false,
+    "save_metadata": true
+  },
+  "safety_patterns": {
+    "safety_management": {
+      "keywords": ["safety director", "safety committee", "safety management", "supervisor accountability", "safety meetings", "safety training"],
+      "questions": {
+        "1": ["safety director", "full-time safety", "designated safety"],
+        "2": ["safety committee", "committee meets", "designated committee"],
+        "3": ["committee meets", "meeting frequency", "monthly", "quarterly", "weekly"],
+        "4": ["present findings", "management team", "committee presents"],
+        "5": ["reviewed by committee", "committee reviews", "meeting agenda"],
+        "6": ["supervisor accountable", "supervisor responsibility", "injury accountability"],
+        "7": ["safety meetings", "employee meetings", "all employees"],
+        "8": ["safety training program", "training program", "employee training"]
+      }
+    },
+    "safety_programs": {
+      "keywords": ["safety incentive", "slip fall prevention", "lifting program", "ppe", "equipment safeguards", "equipment inspection", "hazardous materials", "accident investigation"],
+      "questions": {
+        "9": ["safety incentive", "incentive program", "bonus", "reward"],
+        "10": ["slip fall prevention", "slip prevention", "fall prevention"],
+        "11": ["lifting program", "proper lifting", "manual handling"],
+        "12": ["ppe", "personal protective equipment", "safety equipment"],
+        "13": ["equipment safeguards", "machine guards", "safety guards"],
+        "14": ["equipment inspection", "maintenance program", "inspection schedule"],
+        "15": ["hazardous materials", "hazmat", "chemical communication"],
+        "16": ["accident investigation", "incident investigation", "investigation program"]
+      }
+    },
+    "return_to_work": {
+      "keywords": ["return to work", "full pay", "modified duty", "safety recommendations", "loss control"],
+      "questions": {
+        "17": ["return to work", "rtw program", "return to work program"],
+        "18": ["full pay", "100% pay", "full salary"],
+        "19": ["written", "informal", "documented", "policy"],
+        "20": ["modified duty", "light duty", "restricted duty"],
+        "21": ["safety recommendations", "carrier recommendations", "implement recommendations"],
+        "22": ["loss control", "loss control recommendations", "implement loss control"]
+      }
+    },
+    "workplace_conditions": {
+      "keywords": ["housekeeping", "cleanliness", "equipment condition", "maintenance", "custodial work", "landscaping"],
+      "questions": {
+        "23": ["housekeeping", "cleanliness", "excellent", "good", "poor"],
+        "24": ["equipment condition", "condition of equipment", "excellent", "good", "poor"],
+        "25": ["maintenance", "custodial work", "employee maintenance"],
+        "26": ["housekeeping", "laundry", "cooking", "landscaping"],
+        "27": ["exterior", "exterior maintenance", "maintain exterior"]
+      }
+    },
+    "risk_management": {
+      "keywords": ["loss driver", "slips trips falls", "falls from elevation", "combative clients", "motor vehicle accidents", "ergonomic", "lifting", "struck by"],
+      "questions": {
+        "28": ["loss driver", "top loss", "primary loss"],
+        "29": ["exterior slips", "exterior trips", "exterior falls"],
+        "30": ["interior slips", "interior trips", "interior falls"],
+        "31": ["falls from elevation", "elevation falls", "height falls"],
+        "32": ["combative clients", "aggressive clients", "violent clients"],
+        "33": ["motor vehicle accidents", "vehicle accidents", "car accidents"],
+        "34": ["ergonomic", "repetitive motion", "ergonomics"],
+        "35": ["lifting", "manual handling", "material handling"],
+        "36": ["struck by", "struck against", "impact injuries"],
+        "37": ["proper safeguards", "safeguards", "safety measures"]
+      }
+    },
+    "vehicle_safety": {
+      "keywords": ["driver safety", "mvr", "motor vehicle records", "vehicle inspection", "vehicle maintenance"],
+      "questions": {
+        "38": ["driver safety", "driver safety program", "safe driving"],
+        "39": ["mvr", "motor vehicle records", "driving records"],
+        "40": ["mvr criteria", "acceptability criteria", "driver violations"],
+        "41": ["vehicle inspection", "vehicle maintenance", "fleet maintenance"]
+      }
+    }
+  }
+}

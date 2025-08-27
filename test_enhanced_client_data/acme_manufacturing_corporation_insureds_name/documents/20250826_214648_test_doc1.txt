@@ -1,0 +1,8 @@
+
+    Company Name: Acme Manufacturing Corporation
+    Insured's Name: Acme Manufacturing Corp
+    
+    Our safety program includes a hazard reporting system that is actively used by employees.
+    All corrective actions are documented and completed for reported hazards.
+    We have a written incident investigation program covering near misses.
+    

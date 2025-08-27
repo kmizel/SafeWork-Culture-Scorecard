@@ -1,0 +1,26 @@
+
+    SAFETY ASSESSMENT DOCUMENT
+    
+    Client Name: John Smith Construction
+    Company Name: Smith Construction Services LLC
+    
+    SAFETY PROTOCOLS:
+    
+    - Daily safety toolbox talks are conducted
+    - All workers wear required PPE including hard hats, safety glasses, and steel-toed boots
+    - Fall protection is used for work at heights above 6 feet
+    - Lockout/tagout procedures are followed for equipment maintenance
+    - Regular safety inspections are performed by supervisors
+    
+    HAZARD IDENTIFICATION:
+    - Workers are encouraged to report any safety concerns immediately
+    - Safety committee meets monthly to review incidents and near misses
+    - Job hazard analysis is performed for new tasks
+    
+    TRAINING:
+    - New employees receive safety orientation
+    - Annual safety training is provided to all workers
+    - Specialized training for equipment operation
+    
+    COMPLIANCE STATUS: COMPLIANT
+    

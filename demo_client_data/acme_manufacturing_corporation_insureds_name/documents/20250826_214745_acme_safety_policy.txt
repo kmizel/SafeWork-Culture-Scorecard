@@ -1,0 +1,26 @@
+
+    ACORD FORM 125 - SUPPLEMENTAL INFORMATION
+    Company Name: Acme Manufacturing Corporation
+    Insured's Name: Acme Manufacturing Corp
+    Policy Number: ACME-2024-001
+    
+    SAFETY MANAGEMENT INFORMATION:
+    Our company maintains a comprehensive safety program that includes:
+    - Hazard reporting system that is actively used by employees
+    - Corrective actions are documented and completed for reported hazards
+    - Supervisors respond to hazards within 24 hours
+    - Management supports employees who report unsafe acts/conditions
+    - Employees readily self-identify and correct hazards in their work areas
+    
+    INCIDENT INVESTIGATION:
+    - Written incident investigation program covering near misses
+    - Investigations completed within 24 hours of incidents
+    - Root cause analysis and corrective action follow-up included
+    - Corrective actions tracked until completion
+    
+    MACHINE GUARDING:
+    - OSHA-compliant machine guarding program
+    - Guards inspected regularly and never bypassed
+    - LOTO program implemented and audited annually
+    - Employees trained in LOTO by category
+    

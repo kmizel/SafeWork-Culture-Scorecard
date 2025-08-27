@@ -1,0 +1,61 @@
+{
+  "company_info": {
+    "name": "Gambino's Waste Management",
+    "extraction_date": "2025-08-27T01:00:08.102192",
+    "confidence_score": 0.49333333333333335,
+    "source_document": "Insurance Supplemental Form"
+  },
+  "safety_assessment": {
+    "safety_management": {},
+    "safety_programs": {},
+    "workplace_safety": {},
+    "driving_safety": {},
+    "incident_management": {
+      "safety_incident_communication": "Yes",
+      "safety_incident_training": "Yes",
+      "safety_incident_prevention": "Yes",
+      "safety_incident_investigation": "Yes"
+    },
+    "hazards": {
+      "falls_from_elevation": "Yes"
+    }
+  },
+  "company_details": {
+    "Written": "Yes",
+    "safety_director": "Yes",
+    "safety_committee_established": "Yes",
+    "Company Name": "Gambino's Waste Management",
+    "Effective Date": "08/23/25",
+    "Website": "fugetaboutit.org",
+    "Years In Business": "2",
+    "Description": "Waste Disposal",
+    "written_safety_manual": "Yes",
+    "safety_training_frequency": "Yes",
+    "Safety Incident Trends": "Yes",
+    "safety_inspections": "Yes",
+    "Safety Incident Follow Up": "Yes",
+    "Committee Meetings": "Losses"
+  },
+  "raw_extracted_data": {
+    "Written": "Yes",
+    "Safety Director": "Yes",
+    "Safety Committee Established": "Yes",
+    "Company Name": "Gambino's Waste Management",
+    "Effective Date": "08/23/25",
+    "Website": "fugetaboutit.org",
+    "Years In Business": "2",
+    "Description": "Waste Disposal",
+    "Falls From Elevation": "Yes",
+    "Written Safety Manual": "Yes",
+    "Safety Committee Meets": "Yes",
+    "Safety Training Frequency": "Yes",
+    "Safety Incident Communication": "Yes",
+    "Safety Incident Training": "Yes",
+    "Safety Incident Prevention": "Yes",
+    "Safety Incident Trends": "Yes",
+    "Safety Inspections": "Yes",
+    "Safety Incident Investigation 2": "Yes",
+    "Safety Incident Follow Up": "Yes",
+    "Committee Meetings": "Losses"
+  }
+}

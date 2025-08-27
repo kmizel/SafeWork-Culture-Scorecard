@@ -1,0 +1,564 @@
+{
+  "scorecard_id": "scorecard_20250826_215721",
+  "created_date": "2025-08-26T21:57:21.678017",
+  "assessor": "Safety Assessment Tool",
+  "overall_score": 975,
+  "completion_percentage": 75.87548638132296,
+  "risk_level": "Medium",
+  "categories_completed": 10,
+  "questions_answered": 47,
+  "scorecard_data": {
+    "metadata": {
+      "created_date": "2025-08-26T21:57:21.678017",
+      "version": "1.0",
+      "total_categories": 10,
+      "total_questions": 50,
+      "max_possible_score": 1285
+    },
+    "company_info": {
+      "name": "Acme Manufacturing Corporation",
+      "client_name": "Acme Corp",
+      "assessment_date": "2025-08-26",
+      "assessor": "Safety Assessment Tool"
+    },
+    "categories": {
+      "hazardIdentification": {
+        "title": "Hazard Identification, Reporting & Correction",
+        "questions": [
+          {
+            "id": 1,
+            "text": "Does a system for hazard reporting exist, and is it actively used by employees?",
+            "points": 25,
+            "impact": "high",
+            "answered": true,
+            "score": 20,
+            "notes": "Hazard reporting system exists and is actively used"
+          },
+          {
+            "id": 2,
+            "text": "Are corrective actions documented and completed for reported hazards?",
+            "points": 30,
+            "impact": "high",
+            "answered": true,
+            "score": 25,
+            "notes": "Corrective actions are documented and tracked"
+          },
+          {
+            "id": 3,
+            "text": "Do supervisors respond to hazards within a specified timeframe?",
+            "points": 20,
+            "impact": "medium",
+            "answered": true,
+            "score": 15,
+            "notes": "Supervisors respond within 24 hours"
+          },
+          {
+            "id": 4,
+            "text": "Does management support employees who report unsafe acts/conditions?",
+            "points": 25,
+            "impact": "high",
+            "answered": true,
+            "score": 20,
+            "notes": "Management supports safety reporting"
+          },
+          {
+            "id": 5,
+            "text": "Do employees readily self-identify and correct hazards in their work areas?",
+            "points": 20,
+            "impact": "medium",
+            "answered": true,
+            "score": 15,
+            "notes": "Employees identify and correct hazards"
+          }
+        ],
+        "total_points": 120,
+        "earned_points": 95,
+        "completion_percentage": 79.16666666666666
+      },
+      "incidentInvestigation": {
+        "title": "Incident Investigation & Trend Analysis",
+        "questions": [
+          {
+            "id": 6,
+            "text": "Is there a written incident investigation program covering near misses?",
+            "points": 30,
+            "impact": "high",
+            "answered": true,
+            "score": 25,
+            "notes": "Written program exists but needs updating"
+          },
+          {
+            "id": 7,
+            "text": "Are investigations completed within 24 hours of incidents?",
+            "points": 25,
+            "impact": "high",
+            "answered": true,
+            "score": 20,
+            "notes": "Most investigations completed within timeframe"
+          },
+          {
+            "id": 8,
+            "text": "Do investigations include root cause analysis and corrective action follow-up?",
+            "points": 35,
+            "impact": "high",
+            "answered": true,
+            "score": 30,
+            "notes": "Root cause analysis is performed"
+          },
+          {
+            "id": 9,
+            "text": "Are incident trends analyzed and communicated to supervisors?",
+            "points": 20,
+            "impact": "medium",
+            "answered": false,
+            "score": 0,
+            "notes": "Trend analysis needs improvement"
+          },
+          {
+            "id": 10,
+            "text": "Are corrective actions tracked until completion?",
+            "points": 25,
+            "impact": "high",
+            "answered": true,
+            "score": 20,
+            "notes": "Corrective actions are tracked"
+          }
+        ],
+        "total_points": 135,
+        "earned_points": 95,
+        "completion_percentage": 70.37037037037037
+      },
+      "machineGuarding": {
+        "title": "Machine Guarding & Energy Control",
+        "questions": [
+          {
+            "id": 11,
+            "text": "Does the company have a machine guarding program that meets OSHA standards?",
+            "points": 40,
+            "impact": "critical",
+            "answered": true,
+            "score": 35,
+            "notes": "OSHA-compliant machine guarding program"
+          },
+          {
+            "id": 12,
+            "text": "Are guards inspected regularly and never bypassed?",
+            "points": 35,
+            "impact": "critical",
+            "answered": true,
+            "score": 30,
+            "notes": "Regular inspections conducted"
+          },
+          {
+            "id": 13,
+            "text": "Has a lockout/tagout (LOTO) program been implemented and audited annually?",
+            "points": 45,
+            "impact": "critical",
+            "answered": true,
+            "score": 40,
+            "notes": "LOTO program implemented and audited"
+          },
+          {
+            "id": 14,
+            "text": "Are employees trained in LOTO by category (authorized, affected, others)?",
+            "points": 30,
+            "impact": "high",
+            "answered": true,
+            "score": 25,
+            "notes": "Training provided by category"
+          },
+          {
+            "id": 15,
+            "text": "Are LOTO procedures enforced through audits and supervision?",
+            "points": 25,
+            "impact": "high",
+            "answered": true,
+            "score": 20,
+            "notes": "LOTO procedures enforced"
+          }
+        ],
+        "total_points": 175,
+        "earned_points": 150,
+        "completion_percentage": 85.71428571428571
+      },
+      "poweredIndustrialTrucks": {
+        "title": "Powered Industrial Trucks (Forklifts, Pallet Jacks, Lifts)",
+        "questions": [
+          {
+            "id": 16,
+            "text": "Are all PIT operators properly trained and evaluated initially and every 3 years?",
+            "points": 35,
+            "impact": "high",
+            "answered": true,
+            "score": 30,
+            "notes": "Operators trained and evaluated"
+          },
+          {
+            "id": 17,
+            "text": "Are daily pre-use inspections conducted on PITs?",
+            "points": 25,
+            "impact": "medium",
+            "answered": true,
+            "score": 20,
+            "notes": "Daily inspections conducted"
+          },
+          {
+            "id": 18,
+            "text": "Are PIT incident/near-miss reports completed and reviewed?",
+            "points": 20,
+            "impact": "medium",
+            "answered": true,
+            "score": 15,
+            "notes": "Incident reports completed"
+          },
+          {
+            "id": 19,
+            "text": "Are lift trucks maintained and inspected annually by certified technicians?",
+            "points": 30,
+            "impact": "high",
+            "answered": true,
+            "score": 25,
+            "notes": "Annual maintenance performed"
+          },
+          {
+            "id": 20,
+            "text": "Are PITs operated safely with enforced seat belt and propane cylinder protocols?",
+            "points": 25,
+            "impact": "high",
+            "answered": true,
+            "score": 20,
+            "notes": "Safe operation protocols enforced"
+          }
+        ],
+        "total_points": 135,
+        "earned_points": 110,
+        "completion_percentage": 81.48148148148148
+      },
+      "slipsTripsFalls": {
+        "title": "Slips, Trips, Falls & Walking-Working Surfaces",
+        "questions": [
+          {
+            "id": 21,
+            "text": "Does the company maintain a written Walking/Working Surfaces (WWS) program?",
+            "points": 25,
+            "impact": "medium",
+            "answered": true,
+            "score": 20,
+            "notes": "WWS program exists"
+          },
+          {
+            "id": 22,
+            "text": "Are aisles, exits, and walkways kept clear and illuminated?",
+            "points": 20,
+            "impact": "medium",
+            "answered": true,
+            "score": 15,
+            "notes": "Aisles generally clear"
+          },
+          {
+            "id": 23,
+            "text": "Are fixed ladders, stairs, and scaffolds inspected and compliant?",
+            "points": 30,
+            "impact": "high",
+            "answered": true,
+            "score": 25,
+            "notes": "Fixed equipment inspected"
+          },
+          {
+            "id": 24,
+            "text": "Is fall protection equipment inspected daily and training documented?",
+            "points": 35,
+            "impact": "high",
+            "answered": false,
+            "score": 0,
+            "notes": "Fall protection needs improvement"
+          },
+          {
+            "id": 25,
+            "text": "Are housekeeping inspections conducted routinely with accountability?",
+            "points": 20,
+            "impact": "medium",
+            "answered": true,
+            "score": 15,
+            "notes": "Housekeeping inspections conducted"
+          }
+        ],
+        "total_points": 130,
+        "earned_points": 75,
+        "completion_percentage": 57.692307692307686
+      },
+      "emergencyPreparedness": {
+        "title": "Emergency Preparedness",
+        "questions": [
+          {
+            "id": 26,
+            "text": "Is there a written emergency action plan updated within the last 2 years?",
+            "points": 30,
+            "impact": "high",
+            "answered": true,
+            "score": 25,
+            "notes": "Emergency action plan updated"
+          },
+          {
+            "id": 27,
+            "text": "Are annual fire/emergency drills conducted with documentation?",
+            "points": 25,
+            "impact": "medium",
+            "answered": true,
+            "score": 20,
+            "notes": "Annual drills conducted"
+          },
+          {
+            "id": 28,
+            "text": "Are first aid responders trained and available on every shift?",
+            "points": 35,
+            "impact": "high",
+            "answered": true,
+            "score": 30,
+            "notes": "First aid responders available"
+          },
+          {
+            "id": 29,
+            "text": "Is an AED installed, maintained, and responders trained in its use?",
+            "points": 30,
+            "impact": "high",
+            "answered": true,
+            "score": 25,
+            "notes": "AED installed and maintained"
+          },
+          {
+            "id": 30,
+            "text": "Are employees trained to respond to severe weather or power loss emergencies?",
+            "points": 20,
+            "impact": "medium",
+            "answered": true,
+            "score": 15,
+            "notes": "Weather emergency training provided"
+          }
+        ],
+        "total_points": 140,
+        "earned_points": 115,
+        "completion_percentage": 82.14285714285714
+      },
+      "hazardCommunication": {
+        "title": "Hazard Communication (HazCom/GHS)",
+        "questions": [
+          {
+            "id": 31,
+            "text": "Does the company maintain an up-to-date chemical inventory and SDS access?",
+            "points": 25,
+            "impact": "medium",
+            "answered": true,
+            "score": 20,
+            "notes": "Chemical inventory maintained"
+          },
+          {
+            "id": 32,
+            "text": "Are employees trained on new GHS label elements and SDS format?",
+            "points": 20,
+            "impact": "medium",
+            "answered": true,
+            "score": 15,
+            "notes": "GHS training provided"
+          },
+          {
+            "id": 33,
+            "text": "Are all chemical containers properly labeled, including secondary containers?",
+            "points": 25,
+            "impact": "medium",
+            "answered": true,
+            "score": 20,
+            "notes": "All containers properly labeled"
+          },
+          {
+            "id": 34,
+            "text": "Are contractors/temporary workers trained in HazCom before starting work?",
+            "points": 20,
+            "impact": "medium",
+            "answered": true,
+            "score": 15,
+            "notes": "Contractor training provided"
+          },
+          {
+            "id": 35,
+            "text": "Is there an annual review of chemical inventory and SDS system?",
+            "points": 15,
+            "impact": "low",
+            "answered": true,
+            "score": 10,
+            "notes": "Annual review conducted"
+          }
+        ],
+        "total_points": 105,
+        "earned_points": 80,
+        "completion_percentage": 76.19047619047619
+      },
+      "personalProtectiveEquipment": {
+        "title": "Personal Protective Equipment (PPE)",
+        "questions": [
+          {
+            "id": 36,
+            "text": "Has the company completed a PPE hazard assessment for all tasks?",
+            "points": 30,
+            "impact": "high",
+            "answered": true,
+            "score": 25,
+            "notes": "PPE hazard assessment completed"
+          },
+          {
+            "id": 37,
+            "text": "Is PPE provided at no cost, with enforcement of proper use?",
+            "points": 25,
+            "impact": "high",
+            "answered": true,
+            "score": 20,
+            "notes": "PPE provided at no cost"
+          },
+          {
+            "id": 38,
+            "text": "Are employees trained on PPE use, care, and limitations?",
+            "points": 20,
+            "impact": "medium",
+            "answered": true,
+            "score": 15,
+            "notes": "Training provided"
+          },
+          {
+            "id": 39,
+            "text": "Does management/committee review PPE fit and effectiveness annually?",
+            "points": 15,
+            "impact": "low",
+            "answered": true,
+            "score": 10,
+            "notes": "Annual review conducted"
+          },
+          {
+            "id": 40,
+            "text": "Are options for comfort and fit offered to encourage compliance?",
+            "points": 15,
+            "impact": "low",
+            "answered": true,
+            "score": 10,
+            "notes": "Comfort options available"
+          }
+        ],
+        "total_points": 105,
+        "earned_points": 80,
+        "completion_percentage": 76.19047619047619
+      },
+      "ergonomics": {
+        "title": "Ergonomics & Material Handling",
+        "questions": [
+          {
+            "id": 41,
+            "text": "Does the company have a written ergonomics program?",
+            "points": 25,
+            "impact": "medium",
+            "answered": true,
+            "score": 20,
+            "notes": "Ergonomics program exists"
+          },
+          {
+            "id": 42,
+            "text": "Are workstations adjustable to maintain neutral postures?",
+            "points": 20,
+            "impact": "medium",
+            "answered": true,
+            "score": 15,
+            "notes": "Workstations adjustable"
+          },
+          {
+            "id": 43,
+            "text": "Are two-person or mechanical lifts required for heavy/repetitive tasks?",
+            "points": 30,
+            "impact": "high",
+            "answered": true,
+            "score": 25,
+            "notes": "Two-person lifts required"
+          },
+          {
+            "id": 44,
+            "text": "Is job rotation used to reduce repetitive strain?",
+            "points": 20,
+            "impact": "medium",
+            "answered": false,
+            "score": 0,
+            "notes": "Job rotation needs improvement"
+          },
+          {
+            "id": 45,
+            "text": "Are employees trained annually on safe lifting and handling?",
+            "points": 25,
+            "impact": "medium",
+            "answered": true,
+            "score": 20,
+            "notes": "Lifting training provided"
+          }
+        ],
+        "total_points": 120,
+        "earned_points": 80,
+        "completion_percentage": 66.66666666666666
+      },
+      "safetyTraining": {
+        "title": "Safety Training & Orientation",
+        "questions": [
+          {
+            "id": 46,
+            "text": "Do all new hires receive a documented, job-specific safety orientation in their first week?",
+            "points": 30,
+            "impact": "high",
+            "answered": true,
+            "score": 25,
+            "notes": "New hire orientation provided"
+          },
+          {
+            "id": 47,
+            "text": "Are periodic safety meetings conducted with hands-on demonstrations?",
+            "points": 25,
+            "impact": "medium",
+            "answered": true,
+            "score": 20,
+            "notes": "Periodic safety meetings conducted"
+          },
+          {
+            "id": 48,
+            "text": "Is there a training matrix showing requirements by role?",
+            "points": 20,
+            "impact": "medium",
+            "answered": true,
+            "score": 15,
+            "notes": "Training matrix exists"
+          },
+          {
+            "id": 49,
+            "text": "Are training sessions evaluated for effectiveness and updated?",
+            "points": 20,
+            "impact": "medium",
+            "answered": true,
+            "score": 15,
+            "notes": "Training effectiveness evaluated"
+          },
+          {
+            "id": 50,
+            "text": "Do supervisors/managers attend the same safety training as employees?",
+            "points": 25,
+            "impact": "high",
+            "answered": true,
+            "score": 20,
+            "notes": "Supervisors attend training"
+          }
+        ],
+        "total_points": 120,
+        "earned_points": 95,
+        "completion_percentage": 79.16666666666666
+      }
+    },
+    "summary": {
+      "overall_score": 975,
+      "completion_percentage": 75.87548638132296,
+      "categories_completed": 10,
+      "questions_answered": 47,
+      "risk_level": "Medium"
+    }
+  }
+}

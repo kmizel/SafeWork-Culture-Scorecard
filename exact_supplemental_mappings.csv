@@ -1,0 +1,20 @@
+Supplemental PDF Field,ScoreCard Question ID,ScoreCard Question,Match Type,Notes
+Group24 (Safety Director),1,"Designated full time safety director?",EXACT,Both ask about having a designated safety director
+Group25 (Safety Committee Established),2,"Do you have a designated safety committee?",EXACT,Both ask about having a safety committee
+Group26 (Safety Committee Presents),4,"Does the safety committee present their findings to a management team?",EXACT,Both ask about committee presenting to management
+Group27 (Safety Training Program),17,"Safety training program in place for employees?",EXACT,Both ask about safety training program
+Group28 (Safety Incentive Program),6,"Safety incentive program?",EXACT,Both ask about safety incentive program
+Group31 (Equipment Safeguards),10,"Equipment safeguards utilized?",EXACT,Both ask about equipment safeguards
+Group32 (Maintenance/Custodial),11,"Equipment inspection/maintenance program?",EXACT,Both ask about equipment inspection/maintenance
+Group36 (Slip Fall Prevention),7,"Slip & Fall prevention program?",EXACT,Both ask about slip & fall prevention
+Group39 (Safety Meetings),16,"Safety meetings held for all employees?",EXACT,Both ask about safety meetings
+Group41 (Safety Incident Investigation),14,"Accident investigation program?",EXACT,Both ask about accident/investigation program
+Written checkbox,29,"Written or Informal return to work program?",EXACT,Both ask about written vs informal programs
+Falls from elevation,21,"Falls from elevation",EXACT,Both ask about falls from elevation hazard
+Motor vehicle accidents,23,"Motor vehicle accidents",EXACT,Both ask about motor vehicle accidents hazard
+Exterior slips trips or falls,19,"Exterior slips, trips or falls",EXACT,Both ask about exterior slips/trips/falls hazard
+Interior slips trips or falls,20,"Interior slips, trips or falls",EXACT,Both ask about interior slips/trips/falls hazard
+Combative clients,22,"Combative clients",EXACT,Both ask about combative clients hazard
+Ergonomicrepetitive motion,24,"Ergonomic/repetitive motion",EXACT,Both ask about ergonomic/repetitive motion hazard
+Liftingmanual handling,25,"Lifting/manual handling",EXACT,Both ask about lifting/manual handling hazard
+Struck byagainst objects,26,"Struck by/against objects",EXACT,Both ask about struck by/against objects hazard

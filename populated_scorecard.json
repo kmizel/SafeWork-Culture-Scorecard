@@ -1,0 +1,22 @@
+{
+  "metadata": {
+    "created_date": "2025-08-26T21:41:01.962585",
+    "version": "1.0",
+    "total_categories": 0,
+    "total_questions": 0,
+    "max_possible_score": 0
+  },
+  "company_info": {
+    "name": "Acme Manufacturing Corporation",
+    "client_name": "Acme Corp",
+    "assessment_date": "2025-08-26",
+    "assessor": "Document Processing Tool"
+  },
+  "categories": {},
+  "summary": {
+    "total_score": 0,
+    "completion_percentage": 0,
+    "risk_level": "N/A",
+    "recommendations": []
+  }
+}

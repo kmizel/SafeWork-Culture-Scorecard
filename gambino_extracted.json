@@ -1,0 +1,637 @@
+{
+  "company_name": "Gambino's Waste Management",
+  "document_type": "PDF Form",
+  "extraction_date": "2025-08-27T00:50:21.025665",
+  "confidence_score": 0.49333333333333335,
+  "form_fields": {
+    "Written": {
+      "name": "Written",
+      "field_type": "checkbox",
+      "value": "Yes",
+      "tooltip": "Written",
+      "group": null,
+      "coordinates": null
+    },
+    "Informal": {
+      "name": "Informal",
+      "field_type": "checkbox",
+      "value": "No",
+      "tooltip": "Informal",
+      "group": null,
+      "coordinates": null
+    },
+    "Group24": {
+      "name": "Group24",
+      "field_type": "radio",
+      "value": "Yes",
+      "tooltip": "",
+      "group": "safety_director",
+      "coordinates": null
+    },
+    "Group25": {
+      "name": "Group25",
+      "field_type": "radio",
+      "value": "Yes",
+      "tooltip": "",
+      "group": "safety_committee_established",
+      "coordinates": null
+    },
+    "Group26": {
+      "name": "Group26",
+      "field_type": "radio",
+      "value": "No",
+      "tooltip": "",
+      "group": "safety_committee_presents",
+      "coordinates": null
+    },
+    "Group27": {
+      "name": "Group27",
+      "field_type": "radio",
+      "value": "",
+      "tooltip": "",
+      "group": "safety_training_program",
+      "coordinates": null
+    },
+    "Group28": {
+      "name": "Group28",
+      "field_type": "radio",
+      "value": "",
+      "tooltip": "",
+      "group": "safety_incentive_program",
+      "coordinates": null
+    },
+    "Group29": {
+      "name": "Group29",
+      "field_type": "radio",
+      "value": "",
+      "tooltip": "",
+      "group": "safety_rating",
+      "coordinates": null
+    },
+    "Group30": {
+      "name": "Group30",
+      "field_type": "radio",
+      "value": "",
+      "tooltip": "",
+      "group": "safety_rating_2",
+      "coordinates": null
+    },
+    "Group31": {
+      "name": "Group31",
+      "field_type": "radio",
+      "value": "",
+      "tooltip": "",
+      "group": "equipment_safeguards",
+      "coordinates": null
+    },
+    "Group32": {
+      "name": "Group32",
+      "field_type": "radio",
+      "value": "",
+      "tooltip": "",
+      "group": "maintenance_custodial",
+      "coordinates": null
+    },
+    "Group33": {
+      "name": "Group33",
+      "field_type": "radio",
+      "value": "",
+      "tooltip": "",
+      "group": "employees_maintain_exterior",
+      "coordinates": null
+    },
+    "Group34": {
+      "name": "Group34",
+      "field_type": "radio",
+      "value": "",
+      "tooltip": "",
+      "group": "driver_safety_program",
+      "coordinates": null
+    },
+    "Group35": {
+      "name": "Group35",
+      "field_type": "radio",
+      "value": "",
+      "tooltip": "",
+      "group": "vehicle_inspection_program",
+      "coordinates": null
+    },
+    "Group36": {
+      "name": "Group36",
+      "field_type": "radio",
+      "value": "",
+      "tooltip": "",
+      "group": "slip_fall_prevention",
+      "coordinates": null
+    },
+    "Group37": {
+      "name": "Group37",
+      "field_type": "radio",
+      "value": "",
+      "tooltip": "",
+      "group": "written_safety_program",
+      "coordinates": null
+    },
+    "Group38": {
+      "name": "Group38",
+      "field_type": "radio",
+      "value": "",
+      "tooltip": "",
+      "group": "safety_orientation",
+      "coordinates": null
+    },
+    "Group39": {
+      "name": "Group39",
+      "field_type": "radio",
+      "value": "",
+      "tooltip": "",
+      "group": "safety_meetings",
+      "coordinates": null
+    },
+    "Group40": {
+      "name": "Group40",
+      "field_type": "radio",
+      "value": "",
+      "tooltip": "",
+      "group": "safety_audits",
+      "coordinates": null
+    },
+    "Group41": {
+      "name": "Group41",
+      "field_type": "radio",
+      "value": "",
+      "tooltip": "",
+      "group": "safety_incident_investigation",
+      "coordinates": null
+    },
+    "If California please provide the zip code with the highest exposure": {
+      "name": "If California please provide the zip code with the highest exposure",
+      "field_type": "text",
+      "value": "",
+      "tooltip": "If California, please provide the zip code with the highest exposure",
+      "group": null,
+      "coordinates": null
+    },
+    "Insured": {
+      "name": "Insured",
+      "field_type": "text",
+      "value": "Gambino's Waste Management",
+      "tooltip": "Insured",
+      "group": null,
+      "coordinates": null
+    },
+    "Eff Date": {
+      "name": "Eff Date",
+      "field_type": "text",
+      "value": "08/23/25",
+      "tooltip": "Eff Date",
+      "group": null,
+      "coordinates": null
+    },
+    "Website Address": {
+      "name": "Website Address",
+      "field_type": "text",
+      "value": "fugetaboutit.org",
+      "tooltip": "Website Address",
+      "group": null,
+      "coordinates": null
+    },
+    "Years in business": {
+      "name": "Years in business",
+      "field_type": "text",
+      "value": "2",
+      "tooltip": "Years in business",
+      "group": null,
+      "coordinates": null
+    },
+    "Description of operations": {
+      "name": "Description of operations",
+      "field_type": "text",
+      "value": "Waste Disposal",
+      "tooltip": "Description of operations",
+      "group": null,
+      "coordinates": null
+    },
+    "Current number of employees Full time": {
+      "name": "Current number of employees Full time",
+      "field_type": "text",
+      "value": "",
+      "tooltip": "Current number of employees: Full time",
+      "group": null,
+      "coordinates": null
+    },
+    "Part time": {
+      "name": "Part time",
+      "field_type": "text",
+      "value": "",
+      "tooltip": "Part time",
+      "group": null,
+      "coordinates": null
+    },
+    "Seasonal": {
+      "name": "Seasonal",
+      "field_type": "text",
+      "value": "",
+      "tooltip": "Seasonal",
+      "group": null,
+      "coordinates": null
+    },
+    "Volunteers": {
+      "name": "Volunteers",
+      "field_type": "text",
+      "value": "",
+      "tooltip": "Volunteers",
+      "group": null,
+      "coordinates": null
+    },
+    "Percent of employee turnover in the last 12 months Full time": {
+      "name": "Percent of employee turnover in the last 12 months Full time",
+      "field_type": "text",
+      "value": "",
+      "tooltip": "Percent of employee turnover in the last 12 months: Full time",
+      "group": null,
+      "coordinates": null
+    },
+    "Part time_2": {
+      "name": "Part time_2",
+      "field_type": "text",
+      "value": "",
+      "tooltip": "Part time",
+      "group": null,
+      "coordinates": null
+    },
+    "Hours of operation": {
+      "name": "Hours of operation",
+      "field_type": "text",
+      "value": "",
+      "tooltip": "Hours of operation",
+      "group": null,
+      "coordinates": null
+    },
+    "to": {
+      "name": "to",
+      "field_type": "text",
+      "value": "",
+      "tooltip": "to",
+      "group": null,
+      "coordinates": null
+    },
+    "How often": {
+      "name": "How often",
+      "field_type": "text",
+      "value": "",
+      "tooltip": "How often",
+      "group": null,
+      "coordinates": null
+    },
+    "Describe MVR acceptability criteria and procedures for dealing with unacceptable drivers and violations 1": {
+      "name": "Describe MVR acceptability criteria and procedures for dealing with unacceptable drivers and violations 1",
+      "field_type": "text",
+      "value": "",
+      "tooltip": "Describe MVR acceptability criteria and procedures for dealing with unacceptable drivers and violations [1]",
+      "group": null,
+      "coordinates": null
+    },
+    "Describe MVR acceptability criteria and procedures for dealing with unacceptable drivers and violations 2": {
+      "name": "Describe MVR acceptability criteria and procedures for dealing with unacceptable drivers and violations 2",
+      "field_type": "text",
+      "value": "",
+      "tooltip": "Describe MVR acceptability criteria and procedures for dealing with unacceptable drivers and violations [2]",
+      "group": null,
+      "coordinates": null
+    },
+    "Number of company vehicles": {
+      "name": "Number of company vehicles",
+      "field_type": "text",
+      "value": "",
+      "tooltip": "Number of company vehicles",
+      "group": null,
+      "coordinates": null
+    },
+    "Number of employees authorized to operate company vehicles": {
+      "name": "Number of employees authorized to operate company vehicles",
+      "field_type": "text",
+      "value": "",
+      "tooltip": "Number of employees authorized to operate company vehicles",
+      "group": null,
+      "coordinates": null
+    },
+    "What is the purpose of the driving exposure": {
+      "name": "What is the purpose of the driving exposure",
+      "field_type": "text",
+      "value": "",
+      "tooltip": "What is the purpose of the driving exposure",
+      "group": null,
+      "coordinates": null
+    },
+    "Exterior slips trips or falls": {
+      "name": "Exterior slips trips or falls",
+      "field_type": "checkbox",
+      "value": "No",
+      "tooltip": "Exterior slips, trips or falls",
+      "group": null,
+      "coordinates": null
+    },
+    "Interior slips trips or falls": {
+      "name": "Interior slips trips or falls",
+      "field_type": "checkbox",
+      "value": "No",
+      "tooltip": "Interior slips, trips or falls",
+      "group": null,
+      "coordinates": null
+    },
+    "Falls from elevation": {
+      "name": "Falls from elevation",
+      "field_type": "checkbox",
+      "value": "Yes",
+      "tooltip": "Falls from elevation",
+      "group": null,
+      "coordinates": null
+    },
+    "Combative clients": {
+      "name": "Combative clients",
+      "field_type": "checkbox",
+      "value": "No",
+      "tooltip": "Combative clients",
+      "group": null,
+      "coordinates": null
+    },
+    "Motor vehicle accidents": {
+      "name": "Motor vehicle accidents",
+      "field_type": "checkbox",
+      "value": "No",
+      "tooltip": "Motor vehicle accidents",
+      "group": null,
+      "coordinates": null
+    },
+    "Ergonomicrepetitive motion": {
+      "name": "Ergonomicrepetitive motion",
+      "field_type": "checkbox",
+      "value": "No",
+      "tooltip": "Ergonomic/repetitive motion",
+      "group": null,
+      "coordinates": null
+    },
+    "Liftingmanual handling": {
+      "name": "Liftingmanual handling",
+      "field_type": "checkbox",
+      "value": "No",
+      "tooltip": "Lifting/manual handling",
+      "group": null,
+      "coordinates": null
+    },
+    "Struck byagainst objects": {
+      "name": "Struck byagainst objects",
+      "field_type": "checkbox",
+      "value": "No",
+      "tooltip": "Struck by/against objects",
+      "group": null,
+      "coordinates": null
+    },
+    "Group9": {
+      "name": "Group9",
+      "field_type": "radio",
+      "value": "Yes",
+      "tooltip": "",
+      "group": "written_safety_manual",
+      "coordinates": null
+    },
+    "Group10": {
+      "name": "Group10",
+      "field_type": "radio",
+      "value": "Yes",
+      "tooltip": "",
+      "group": "safety_committee_meets",
+      "coordinates": null
+    },
+    "Group12": {
+      "name": "Group12",
+      "field_type": "radio",
+      "value": "No",
+      "tooltip": "",
+      "group": "safety_committee_reports",
+      "coordinates": null
+    },
+    "Group13": {
+      "name": "Group13",
+      "field_type": "radio",
+      "value": "Yes",
+      "tooltip": "",
+      "group": "safety_training_frequency",
+      "coordinates": null
+    },
+    "Group11": {
+      "name": "Group11",
+      "field_type": "radio",
+      "value": "No",
+      "tooltip": "",
+      "group": "safety_committee_frequency",
+      "coordinates": null
+    },
+    "Group23": {
+      "name": "Group23",
+      "field_type": "radio",
+      "value": "Yes",
+      "tooltip": "",
+      "group": "safety_incident_communication",
+      "coordinates": null
+    },
+    "Group22": {
+      "name": "Group22",
+      "field_type": "radio",
+      "value": "Yes",
+      "tooltip": "",
+      "group": "safety_incident_training",
+      "coordinates": null
+    },
+    "Group21": {
+      "name": "Group21",
+      "field_type": "radio",
+      "value": "Yes",
+      "tooltip": "",
+      "group": "safety_incident_prevention",
+      "coordinates": null
+    },
+    "Group20": {
+      "name": "Group20",
+      "field_type": "radio",
+      "value": "Yes",
+      "tooltip": "",
+      "group": "safety_incident_trends",
+      "coordinates": null
+    },
+    "Group19": {
+      "name": "Group19",
+      "field_type": "radio",
+      "value": "No",
+      "tooltip": "",
+      "group": "safety_incident_documentation",
+      "coordinates": null
+    },
+    "Group16": {
+      "name": "Group16",
+      "field_type": "radio",
+      "value": "No",
+      "tooltip": "",
+      "group": "safety_incident_reporting",
+      "coordinates": null
+    },
+    "Group15": {
+      "name": "Group15",
+      "field_type": "radio",
+      "value": "No",
+      "tooltip": "",
+      "group": "safety_inspection_frequency",
+      "coordinates": null
+    },
+    "Group14": {
+      "name": "Group14",
+      "field_type": "radio",
+      "value": "Yes",
+      "tooltip": "",
+      "group": "safety_inspections",
+      "coordinates": null
+    },
+    "Group17": {
+      "name": "Group17",
+      "field_type": "radio",
+      "value": "Yes",
+      "tooltip": "",
+      "group": "safety_incident_investigation_2",
+      "coordinates": null
+    },
+    "Group18": {
+      "name": "Group18",
+      "field_type": "radio",
+      "value": "Yes",
+      "tooltip": "",
+      "group": "safety_incident_follow_up",
+      "coordinates": null
+    },
+    "Group9a": {
+      "name": "Group9a",
+      "field_type": "radio",
+      "value": "",
+      "tooltip": "",
+      "group": "safety_manual_review",
+      "coordinates": null
+    },
+    "Name": {
+      "name": "Name",
+      "field_type": "text",
+      "value": "",
+      "tooltip": "Name",
+      "group": null,
+      "coordinates": null
+    },
+    "sqft": {
+      "name": "sqft",
+      "field_type": "text",
+      "value": "",
+      "tooltip": "sqft",
+      "group": null,
+      "coordinates": null
+    },
+    "commitee": {
+      "name": "commitee",
+      "field_type": "text",
+      "value": "",
+      "tooltip": "",
+      "group": null,
+      "coordinates": null
+    },
+    "meeting comittee": {
+      "name": "meeting comittee",
+      "field_type": "text",
+      "value": "Losses",
+      "tooltip": "",
+      "group": null,
+      "coordinates": null
+    },
+    "freq": {
+      "name": "freq",
+      "field_type": "text",
+      "value": "",
+      "tooltip": "",
+      "group": null,
+      "coordinates": null
+    },
+    "incentive": {
+      "name": "incentive",
+      "field_type": "text",
+      "value": "",
+      "tooltip": "",
+      "group": null,
+      "coordinates": null
+    },
+    "inspection explain": {
+      "name": "inspection explain",
+      "field_type": "text",
+      "value": "",
+      "tooltip": "",
+      "group": null,
+      "coordinates": null
+    },
+    "Loc of cameras": {
+      "name": "Loc of cameras",
+      "field_type": "text",
+      "value": "",
+      "tooltip": "Loc of cameras",
+      "group": null,
+      "coordinates": null
+    },
+    "location of cameras 1": {
+      "name": "location of cameras 1",
+      "field_type": "checkbox",
+      "value": "No",
+      "tooltip": "",
+      "group": null,
+      "coordinates": null
+    },
+    "location of cameras 2": {
+      "name": "location of cameras 2",
+      "field_type": "checkbox",
+      "value": "No",
+      "tooltip": "",
+      "group": null,
+      "coordinates": null
+    },
+    "location of cameras 3": {
+      "name": "location of cameras 3",
+      "field_type": "checkbox",
+      "value": "No",
+      "tooltip": "",
+      "group": null,
+      "coordinates": null
+    }
+  },
+  "extracted_answers": {
+    "Written": "Yes",
+    "Safety Director": "Yes",
+    "Safety Committee Established": "Yes",
+    "Company Name": "Gambino's Waste Management",
+    "Effective Date": "08/23/25",
+    "Website": "fugetaboutit.org",
+    "Years In Business": "2",
+    "Description": "Waste Disposal",
+    "Falls From Elevation": "Yes",
+    "Written Safety Manual": "Yes",
+    "Safety Committee Meets": "Yes",
+    "Safety Training Frequency": "Yes",
+    "Safety Incident Communication": "Yes",
+    "Safety Incident Training": "Yes",
+    "Safety Incident Prevention": "Yes",
+    "Safety Incident Trends": "Yes",
+    "Safety Inspections": "Yes",
+    "Safety Incident Investigation 2": "Yes",
+    "Safety Incident Follow Up": "Yes",
+    "Committee Meetings": "Losses"
+  },
+  "metadata": {
+    "total_fields": 75,
+    "text_fields": 28,
+    "radio_groups": 34,
+    "checkboxes": 13,
+    "pdf_pages": 2
+  }
+}

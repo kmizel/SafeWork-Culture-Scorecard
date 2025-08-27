@@ -1,0 +1,19 @@
+ACME MANUFACTURING COMPANY
+MINIMAL SAFETY DOCUMENT
+
+This is a basic safety document with limited information.
+
+SAFETY MANAGEMENT
+- We have a safety director
+- Safety committee meets monthly
+- Safety training is provided
+
+WORKPLACE CONDITIONS
+- Equipment condition is excellent
+- Housekeeping is good
+
+DRIVING SAFETY
+- MVRs run annually for all drivers
+- MVR criteria: No DUI convictions, no more than 2 moving violations in 3 years, and no at-fault accidents in 2 years
+
+This document contains only basic safety information.

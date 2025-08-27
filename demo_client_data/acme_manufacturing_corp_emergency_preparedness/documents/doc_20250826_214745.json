@@ -1,0 +1,69 @@
+{
+  "document_id": "doc_20250826_214745",
+  "filename": "acme_additional_safety.txt",
+  "document_type": "Safety Document",
+  "upload_date": "2025-08-26T21:47:45.516418",
+  "company_name": null,
+  "client_name": null,
+  "confidence_score": 0.0,
+  "categories_found": 0,
+  "total_categories": 2,
+  "file_path": "demo_client_data\\acme_manufacturing_corp_emergency_preparedness\\documents\\20250826_214745_acme_additional_safety.txt",
+  "analysis_results": {
+    "filename": "acme_additional_safety.txt",
+    "document_type": "Safety Document",
+    "company_name": null,
+    "client_name": null,
+    "confidence_score": 0.0,
+    "categories_found": 0,
+    "total_categories": 2,
+    "raw_text": "\n    ACORD FORM 125 - ADDITIONAL INFORMATION\n    Insured's Name: Acme Manufacturing Corp\n    \n    EMERGENCY PREPAREDNESS:\n    - Written emergency action plan updated within last 2 years\n    - Annual fire/emergency drills conducted with documentation\n    - First aid responders trained and available on every shift\n    - AED installed, maintained, and responders trained\n    - Employees trained for severe weather emergencies\n    \n    HAZARD COMMUNICATION:\n    - Up-to-date chemical inventory and SDS access\n    - Employees trained on GHS label elements\n    - All chemical containers properly labeled\n    - Contractors trained in HazCom before starting work\n    ",
+    "extracted_data": {
+      "company_name": null,
+      "client_name": null,
+      "document_type": "Safety Document",
+      "confidence_score": 0.0,
+      "extraction_date": "2025-08-26T21:47:45.512414",
+      "categories": {
+        "hazard_identification": {
+          "title": "Hazard Identification, Reporting & Correction",
+          "found": false,
+          "confidence": 0.0,
+          "questions": {
+            "1": {
+              "id": 1,
+              "text": "Does a system for hazard reporting exist, and is it actively used by employees?",
+              "found": false,
+              "confidence": 0.0,
+              "points": 25,
+              "impact": "high"
+            },
+            "2": {
+              "id": 2,
+              "text": "Are corrective actions documented and completed for reported hazards?",
+              "found": false,
+              "confidence": 0.0,
+              "points": 30,
+              "impact": "high"
+            }
+          }
+        },
+        "incident_investigation": {
+          "title": "Incident Investigation & Trend Analysis",
+          "found": false,
+          "confidence": 0.0,
+          "questions": {
+            "3": {
+              "id": 3,
+              "text": "Is there a written incident investigation program covering near misses?",
+              "found": false,
+              "confidence": 0.0,
+              "points": 30,
+              "impact": "high"
+            }
+          }
+        }
+      }
+    }
+  }
+}
